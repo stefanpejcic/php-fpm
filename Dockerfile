@@ -15,8 +15,8 @@ FROM php:${BASE_TAG} AS base-official
 
 FROM debian:${SRC_DEBIAN}-slim AS base-src
 ARG PHP_VERSION
-# same environment as the official php images
-ENV PHPIZE_DEPS="autoconf dpkg-dev file g++ gcc libc-dev make pkg-config re2c" \
+# same environment as the official php images (+ libtool: phpize of PHP < 7.2 uses the system libtool)
+ENV PHPIZE_DEPS="autoconf dpkg-dev file g++ gcc libc-dev libtool make pkg-config re2c" \
     PHP_INI_DIR=/usr/local/etc/php \
     PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
     PHP_CPPFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
@@ -63,7 +63,7 @@ LABEL org.opencontainers.image.title="openpanel/php-fpm:${PHP_VERSION}" \
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     PHP_VERSION=${PHP_VERSION} \
     PHP_INI_DIR=/usr/local/etc/php \
-    PHPIZE_DEPS="autoconf dpkg-dev file g++ gcc libc-dev make pkg-config re2c" \
+    PHPIZE_DEPS="autoconf dpkg-dev file g++ gcc libc-dev libtool make pkg-config re2c" \
     PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
     PHP_CPPFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
     PHP_LDFLAGS="-Wl,-O1 -pie" \

@@ -24,7 +24,7 @@ printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Tim
 # never pull in Debian's own PHP packages (same pin as the official images)
 printf 'Package: php*\nPin: release *\nPin-Priority: -1\n' > /etc/apt/preferences.d/no-debian-php
 
-deps="$PHPIZE_DEPS ca-certificates curl xz-utils patch bison
+deps="$PHPIZE_DEPS libtool automake ca-certificates curl xz-utils patch bison
       libargon2-dev libcurl4-openssl-dev libedit-dev libreadline-dev libonig-dev libsodium-dev
       libsqlite3-dev libssl-dev libxml2-dev zlib1g-dev"
 for i in 1 2 3; do
@@ -47,8 +47,12 @@ dl "https://codeload.github.com/shivammathur/php-builder/tar.gz/$REF" /tmp/php-b
 tar -xzf /tmp/php-builder.tar.gz -C /tmp/php-builder --strip-components=3 "php-builder-$REF/config/patches/$MM"
 PB=/tmp/php-builder/$MM
 
-skip_re="$(grep -vE '^\s*(#|$)' "$SRC/skip-patches.txt" | paste -sd'|')"
-revert_re="$(grep -vE '^\s*(#|$)' "$SRC/revert-patches.txt" | paste -sd'|')"
+skip_re="$(grep -vE '^\s*(#|$)' "$SRC/skip-patches.txt" | while read -r a b; do
+    case "$a" in from:*) if [ "$ID" -ge "${a#from:}" ]; then echo "$b"; fi ;; *) echo "$a" ;; esac
+done | paste -sd'|')"
+revert_re="$(grep -vE '^\s*(#|$)' "$SRC/revert-patches.txt" | while read -r a b; do
+    case "$a" in until:*) if [ "$ID" -lt "${a#until:}" ]; then echo "$b"; fi ;; *) echo "$a" ;; esac
+done | paste -sd'|')"
 revert=()
 mkdir -p /usr/local/share/php-patches
 applied=/usr/local/share/php-patches/$MM.txt
@@ -63,15 +67,16 @@ apply() { # <file> <label>
 n_skip=0
 while read -r p _; do
     case "$p" in ''|\#*) continue ;; esac
-    if [[ "${p#[0-9][0-9][0-9][0-9]-}" =~ $skip_re ]]; then n_skip=$((n_skip + 1)); continue; fi
     if [[ "${p#[0-9][0-9][0-9][0-9]-}" =~ $revert_re ]]; then
         patch -d /usr/src/php -p1 -N -s --no-backup-if-mismatch < "$PB/$p" || { echo "!!! patch $p does not apply" >&2; exit 1; }
         revert+=("$p")
         continue
     fi
+    if [[ "${p#[0-9][0-9][0-9][0-9]-}" =~ $skip_re ]]; then n_skip=$((n_skip + 1)); continue; fi
     apply "$PB/$p" "php-builder/$p"
 done < "$PB/series"
-for p in "${revert[@]}"; do
+for ((i = ${#revert[@]} - 1; i >= 0; i--)); do
+    p="${revert[$i]}"
     patch -d /usr/src/php -p1 -R -s --no-backup-if-mismatch < "$PB/$p" || { echo "!!! patch $p does not reverse-apply" >&2; exit 1; }
     n_skip=$((n_skip + 1))
 done
@@ -80,16 +85,18 @@ if [ -d "$SRC/patches/$MM" ]; then
         if [ -e "$p" ]; then apply "$p" "openpanel/${p##*/}"; fi
     done
 fi
+# Debian's phpize looks for the libtool m4 files under its own prefix (/usr), ours is /usr/local
+sed -i 's|^aclocaldir="$prefix/share/aclocal"|aclocaldir="/usr/share/aclocal"|' /usr/src/php/scripts/phpize.in
 echo "==> applied $(wc -l < "$applied") patches, skipped $n_skip Debian packaging patches"
 rm -rf /tmp/php-builder /tmp/php-builder.tar.gz
 
 # patches touch configure.ac / config.m4, regenerate configure
 cd /usr/src/php
 find . -name '*.rej' -delete
-# The series switches libxml/freetype detection to PKG_CHECK_MODULES. PHP 7.4+ ships build/pkg.m4; older buildconf
-# only reads acinclude.m4 (Debian makes it run aclocal instead, a patch we skip because phpize would then need the
-# system libtool). Appending pkg.m4 there covers buildconf and phpize builds of bundled extensions later.
-if [ "$ID" -lt 70400 ] && ! grep -q 'AC_DEFUN(\[PKG_CHECK_MODULES' acinclude.m4; then
+# The series switches libxml/freetype detection to PKG_CHECK_MODULES. PHP 7.4+ ships build/pkg.m4, < 7.2 runs aclocal
+# (system libtool patches, see skip-patches.txt); 7.2/7.3 buildconf only reads acinclude.m4, so pkg.m4 goes there,
+# which covers buildconf and phpize builds of bundled extensions later.
+if [ "$ID" -ge 70200 ] && [ "$ID" -lt 70400 ] && ! grep -q 'AC_DEFUN(\[PKG_CHECK_MODULES' acinclude.m4; then
     cat /usr/share/aclocal/pkg.m4 >> acinclude.m4
 fi
 ./buildconf --force

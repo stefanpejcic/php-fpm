@@ -2,12 +2,17 @@
 # php-config/phpize layout, ini defaults, system tzdata/libtool, non-Linux ports). The image keeps the upstream
 # layout of the official php images, which install-php-extensions and docker-php-ext-* expect.
 # One extended regex per line, matched against the patch file name without the leading number.
-^libtool_fixes
-^libtool2\.2
-^we_WANT_libtool
-^Include-all-libtool-files-from-phpize\.m4
-^In-phpize-also-copy-config\.guess
-^Add-pkg-config-m4-files-to-phpize-script
+# A line "from:<PHP_VERSION_ID> <regex>" only skips from that version on.
+#
+# System libtool for phpize: PHP < 7.2 bundles libtool 1.5, which doesn't work with autoconf 2.72 (phpize'd
+# extensions link without libtool and produce no .so), so those versions keep Debian's switch to the system libtool.
+from:70200 ^libtool_fixes
+from:70200 ^libtool2\.2
+from:70200 ^we_WANT_libtool
+from:70200 ^Include-all-libtool-files-from-phpize\.m4
+from:70200 ^In-phpize-also-copy-config\.guess
+from:70200 ^Add-pkg-config-m4-files-to-phpize-script
+#
 ^debian_quirks
 ^extension_api
 ^expose_all_built_and_installed_apis

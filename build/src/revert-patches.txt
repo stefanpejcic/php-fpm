@@ -1,5 +1,8 @@
 # Debian packaging patches applied in series order, because later security patches are written against their
 # context, then reverse-applied after the whole series, so the image keeps the upstream behaviour.
-# One extended regex per line, matched against the patch file name without the leading number.
+# One extended regex per line, matched against the patch file name without the leading number. A line
+# "until:<PHP_VERSION_ID> <regex>" only applies below that version. These win over skip-patches.txt.
 # session.save_path default /var/lib/php/sessions (upstream: empty, i.e. the system temp dir)
 ^session_save_path
+# PHP 5.6: the system libtool patches for phpize (see skip-patches.txt) are written on top of its phpize.in changes
+until:50700 ^debian_quirks
