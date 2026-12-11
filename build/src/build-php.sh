@@ -8,7 +8,8 @@
 #   + our own patches/<minor>/*.patch (applied last, in name order)
 #
 # The patched tree is repacked as /usr/src/php.tar.xz, so bundled extensions built later (gd, intl, zip, soap...)
-# get the same fixes. The list of applied patches is kept in /usr/local/share/php-patches/<minor>.txt.
+# get the same fixes. The list of applied patches is kept in /usr/local/share/php-patches/<minor>.txt, one per
+# line: the patch, a tab, and the advisories (GHSA/CVE) it fixes.
 set -euo pipefail
 
 SRC=/tmp/src
@@ -62,7 +63,13 @@ apply() { # <file> <label>
         echo "!!! patch $2 does not apply to PHP $RELEASE" >&2
         exit 1
     fi
-    echo "$2" >> "$applied"
+    # the advisories a patch fixes, from its header ("Fix GHSA-w8hw-w9fx-j79w (CVE-2026-109618)"), only when it
+    # changes code: patches that add or adapt tests for an advisory name it too
+    local ids=""
+    if grep -E '^\+\+\+ b/' "$1" | sed 's|^+++ b/||' | grep -qvE '(^|/)tests?/|\.phpt$|^NEWS$'; then
+        ids=$(sed -n '1,/^---$/p' "$1" | grep -oiE 'GHSA(-[2-9cfghjmpqrvwx]{4}){3}|CVE-[0-9]{4}-[0-9]{4,}' | sort -fu | tr '\n' ' ' || true)
+    fi
+    printf '%s\t%s\n' "$2" "${ids% }" >> "$applied"
 }
 n_skip=0
 while read -r p _; do

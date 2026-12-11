@@ -5,6 +5,11 @@ Usage: report.py <artifacts-dir>
   <artifacts-dir>/scan-<v>/scan.json           written by the scan job
   <artifacts-dir>/digest-<v>-<arch>/<arch>.seconds   build duration from the build job
 Versions not built in this run keep their previous row.
+
+For the source builds (5.6-8.0) scan.json also lists the patches in the image. The ones named after a
+PHP security advisory (GHSA-... or CVE-...) are kept in the row as "backports": the advisory, its CVE
+(looked up once on github.com/php/php-src), the patch and the day it first shipped. The vulnerability
+feed on openpanel.com reads them to mark those CVEs as patched in our build.
 """
 import json
 import os
@@ -28,6 +33,52 @@ def get_json(url):
     except Exception as e:  # network hiccups must not break the report
         print(f"warning: {url}: {e}", file=sys.stderr)
         return None
+
+
+# GHSA ids use only these letters, so "Fix-GHSA-ghsa-v8xr-..." still finds the right id
+GHSA_RE = re.compile(r"GHSA-[2-9cfghjmpqrvwx]{4}-[2-9cfghjmpqrvwx]{4}-[2-9cfghjmpqrvwx]{4}", re.I)
+CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)
+
+
+def advisory_cve(ghsa):
+    """CVE of a php-src security advisory, None when it has none or the lookup fails"""
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    try:
+        req = urllib.request.Request(f"https://api.github.com/repos/php/php-src/security-advisories/{ghsa}",
+                                     headers={"User-Agent": "php-fpm-status", "Accept": "application/vnd.github+json",
+                                              **({"Authorization": f"Bearer {token}"} if token else {})})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r).get("cve_id") or None
+    except Exception as e:
+        print(f"warning: advisory {ghsa}: {e}", file=sys.stderr)
+        return None
+
+
+def backports(patches, prev, today):
+    """security fixes in an image: [{id, cve, patch, since}], keeping the first day each one shipped.
+    A line of the image's patch list is "<patch>\t<GHSA/CVE ids it fixes>"; older images list only the patch,
+    then the ids in its file name are used."""
+    old = {b["id"]: b for b in prev or []}
+    found = {}  # id -> patch, first patch wins
+    for line in patches:
+        label, _, ids = line.partition("\t")
+        text = ids if "\t" in line else label.rsplit("/", 1)[-1]
+        for g in GHSA_RE.findall(text):
+            found.setdefault("GHSA-" + g[5:].lower(), label)
+        if "\t" in line or not GHSA_RE.search(text):
+            for c in CVE_RE.findall(text):
+                found.setdefault(c.upper(), label)
+    out = {}
+    for i, label in found.items():
+        b = {"id": i, "patch": label, "since": old.get(i, {}).get("since") or today}
+        cve = i if i.startswith("CVE-") else old.get(i, {}).get("cve") or advisory_cve(i)
+        if cve:
+            b["cve"] = cve
+        out[i] = b
+    # a CVE listed next to its GHSA is the same fix
+    covered = {b["cve"] for b in out.values() if b["id"].startswith("GHSA-") and b.get("cve")}
+    out = {i: b for i, b in out.items() if not (i.startswith("CVE-") and i in covered)}
+    return sorted(out.values(), key=lambda b: (b["since"], b["patch"]))
 
 
 def versions():
@@ -54,7 +105,13 @@ def main(art):
         scan = os.path.join(art, f"scan-{v}", "scan.json")
         if os.path.exists(scan):
             with open(scan) as f:
-                row.update(json.load(f))
+                data = json.load(f)
+            patches = data.pop("patches", None)
+            row.update(data)
+            if patches:
+                row["backports"] = backports(patches, row.get("backports"), date.today().isoformat())
+            elif patches is not None:
+                row.pop("backports", None)  # an official image again
 
         for arch in ("amd64", "arm64"):
             sec = os.path.join(art, f"digest-{v}-{arch}", f"{arch}.seconds")

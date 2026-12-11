@@ -195,8 +195,11 @@ jobs:
             grep -qx "$e" <<<"$mods" || missing+=("${e#zend }")
           done
           mkdir -p out
-          jq -n --arg php "$php" --arg debian "$debian" --args '{php: $php, debian: $debian, missing_extensions: $ARGS.positional}' "${missing[@]}" > out/info.json
-          cat out/info.json
+          # source builds list the patches they carry; report.py turns the security ones into status.json "backports"
+          docker run --rm --entrypoint cat $REF /usr/local/share/php-patches/${{ matrix.version }}.txt > out/patches.txt 2>/dev/null || : > out/patches.txt
+          jq -n --arg php "$php" --arg debian "$debian" --rawfile p out/patches.txt --args \
+            '{php: $php, debian: $debian, missing_extensions: $ARGS.positional, patches: ($p | split("\n") | map(select(length > 0)))}' "${missing[@]}" > out/info.json
+          jq '.patches |= length' out/info.json
 
       - name: Trivy scan
         shell: bash
@@ -261,6 +264,8 @@ jobs:
         with:
           path: artifacts
       - name: Update README status table
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 build/report.py artifacts
           git diff --stat

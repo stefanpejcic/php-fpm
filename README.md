@@ -215,7 +215,13 @@ Every build fails if a patch stops applying, and the image is tested with [`test
 docker run --rm --entrypoint cat openpanel/php-fpm:7.4 /usr/local/share/php-patches/7.4.txt
 ```
 
-One line per patch, e.g. `php-builder/0170-Fix-GHSA-f6gg-rchx-xw8j.patch` (most names carry the GHSA or CVE they fix).
+One line per patch: the patch, a tab, and the advisories it fixes, taken from the patch header (only for patches that change code, not the ones that only add or adapt tests), e.g.
+
+```
+php-builder/0160-Avoid-state-corruption-via-bailout.patch	CVE-2026-109618 CVE-2026-109619 GHSA-6wmf-4rv5-p3rp GHSA-w8hw-w9fx-j79w
+```
+
+The build workflow keeps them in [`status.json`](status.json) as `backports` (each advisory, its CVE, the patch and the day it first shipped), and the [OpenPanel vulnerability page](https://openpanel.com/security/vulnerabilities/) marks those PHP CVEs as patched in our images.
 
 **Limits**: backports are best effort. Some fixes are partial on old branches (marked as such in the patch name or message), PHP 5.6 and 7.x code paths differ from the branches the fixes were written for, and bundled libraries in old PHP (e.g. PCRE in 5.6-7.2) are older than Debian's. Treat EOL versions as legacy: keep sites on them isolated and move them to a supported PHP version when you can.
 
