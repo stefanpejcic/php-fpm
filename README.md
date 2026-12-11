@@ -6,7 +6,7 @@
 [![PHP](https://img.shields.io/badge/PHP-5.6%20%E2%80%93%208.6-777bb4)](#supported-tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**`openpanel/php-fpm`** is a set of slim, fast-starting **PHP-FPM Docker images** based on **Debian**, one tag per PHP version from **PHP 5.6 to PHP 8.6**, built for **amd64 and arm64** (Apple Silicon, AWS Graviton, Raspberry Pi 4/5) and **rebuilt every night** with the latest PHP patch release and Debian security updates. The EOL versions (PHP 5.6 to 8.0) are **compiled from source on current Debian with security backports** applied, so they keep getting fixes after upstream stopped.
+**`openpanel/php-fpm`** is a set of slim, fast-starting **PHP-FPM Docker images** based on **Debian**, one tag per PHP version from **PHP 5.6 to PHP 8.6**, built for **amd64 and arm64** (Apple Silicon, AWS Graviton, Raspberry Pi 4/5) and **rebuilt every night** with the latest PHP patch release and Debian security updates. The EOL versions (PHP 5.6 to 8.1) are **compiled from source on current Debian with security backports** applied, so they keep getting fixes after upstream stopped.
 
 They are used by [OpenPanel](https://openpanel.com) to run PHP for every hosting account, and work standalone with **Docker, Docker Compose, Podman (also rootless) and Kubernetes**, behind **nginx, Apache, Caddy, OpenResty or Traefik**. Good for **WordPress, Laravel, Symfony, Drupal, Joomla, Magento, WooCommerce** and **legacy PHP 5.6 / 7.x applications**.
 
@@ -34,7 +34,7 @@ docker run -d --name php -m 512m -v ./site:/var/www/html -p 9000:9000 openpanel/
 - **Small**: built on the [official `php` images](https://hub.docker.com/_/php) (EOL versions: same layout, built from source), compiler toolchain removed, squashed to one layer, about **70-90 MB download**.
 - **Auto-tuned PHP-FPM**: `pm.max_children` and spare servers are calculated from the container memory limit at every start.
 - **Batteries included**: 20+ common extensions (gd, intl, redis, apcu, opcache, zip, pdo_mysql, pdo_pgsql...), Composer, and one-command extension installs (`phpaddmod imagick`).
-- **Old PHP still patched**: PHP 5.6, 7.0-7.4 and 8.0 are built from source on Debian 13 (trixie) with the security backports maintained for EOL PHP, plus our own, so legacy apps keep running on supported system libraries (OpenSSL 3, current libxml2, curl...). See [Security patches for EOL PHP](#security-patches-for-eol-php).
+- **Old PHP still patched**: PHP 5.6, 7.0-7.4, 8.0 and 8.1 are built from source on Debian 13 (trixie) with the security backports maintained for EOL PHP, plus our own, so legacy apps keep running on supported system libraries (OpenSSL 3, current libxml2, curl...). See [Security patches for EOL PHP](#security-patches-for-eol-php).
 - **Multi-arch**: native amd64 and arm64 builds, both tested before a tag is published.
 - **Transparent**: every build is tested and scanned with Trivy, results are published in the [status table](#status-and-security-scan).
 
@@ -47,7 +47,7 @@ docker run -d --name php -m 512m -v ./site:/var/www/html -p 9000:9000 openpanel/
 | `openpanel/php-fpm:8.4` | 8.4 | trixie | |
 | `openpanel/php-fpm:8.3` | 8.3 | trixie | |
 | `openpanel/php-fpm:8.2` | 8.2 | trixie | |
-| `openpanel/php-fpm:8.1` | 8.1 | trixie | PHP EOL |
+| `openpanel/php-fpm:8.1` | 8.1 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
 | `openpanel/php-fpm:8.0` | 8.0 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
 | `openpanel/php-fpm:7.4` | 7.4 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
 | `openpanel/php-fpm:7.3` | 7.3 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
@@ -198,7 +198,7 @@ The webserver needs the same files at the same path (`/var/www/html`), e.g. the 
 
 ## Security patches for EOL PHP
 
-PHP 5.6, 7.0-7.4 and 8.0 no longer get releases from php.net, and the official images for them are frozen on archived Debian releases (stretch, buster, bullseye) whose system libraries get no fixes either. Instead of using those images, the EOL tags are built like this (the same idea as CloudLinux alt-php or the Debian/Ubuntu ESM packages):
+PHP 5.6, 7.0-7.4, 8.0 and 8.1 no longer get releases from php.net. The official images for 5.6-8.0 are frozen on archived Debian releases (stretch, buster, bullseye) whose system libraries get no fixes either, and the 8.1 image stays on its last release (8.1.34) without the fixes published since. Instead of using those images, the EOL tags are built like this (the same idea as CloudLinux alt-php or the Debian/Ubuntu ESM packages):
 
 1. **Current base**: `debian:trixie-slim`, so OpenSSL, libxml2, curl, zlib, ICU... are supported Debian packages that get security updates with every nightly build.
 2. **Upstream source**: the last php.net release of that version (`php-7.4.33.tar.xz`...), checked against its sha256 ([`build/src/sources.txt`](build/src/sources.txt)).
@@ -257,7 +257,7 @@ _Updated automatically by the build workflow, last run 2026-12-11 13:07 UTC._
 ## FAQ
 
 **How do I run PHP 5.6 or PHP 7.x in Docker today?**
-Use `openpanel/php-fpm:5.6`, `:7.0` ... `:7.4` (or `:8.0`). The official images for these versions are no longer updated and sit on archived Debian releases. These tags are compiled from source on Debian 13 with security backports and rebuilt nightly, so system libraries get Debian updates and PHP gets the backported fixes ([how](#security-patches-for-eol-php)). Backports are best effort, so still treat them as legacy and isolate them.
+Use `openpanel/php-fpm:5.6`, `:7.0` ... `:7.4` (or `:8.0`, `:8.1`). The official images for these versions are no longer updated and sit on archived Debian releases. These tags are compiled from source on Debian 13 with security backports and rebuilt nightly, so system libraries get Debian updates and PHP gets the backported fixes ([how](#security-patches-for-eol-php)). Backports are best effort, so still treat them as legacy and isolate them.
 
 **How do I install a PHP extension in a running container?**
 `docker exec <container> phpaddmod <extension>` (e.g. `imagick`, `soap`, `xdebug`, `memcached`), then reload with `kill -USR2 1` inside the container, or restart it.
