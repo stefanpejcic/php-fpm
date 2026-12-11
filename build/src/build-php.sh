@@ -86,6 +86,12 @@ rm -rf /tmp/php-builder /tmp/php-builder.tar.gz
 # patches touch configure.ac / config.m4, regenerate configure
 cd /usr/src/php
 find . -name '*.rej' -delete
+# The series switches libxml/freetype detection to PKG_CHECK_MODULES. PHP 7.4+ ships build/pkg.m4; older buildconf
+# only reads acinclude.m4 (Debian makes it run aclocal instead, a patch we skip because phpize would then need the
+# system libtool). Appending pkg.m4 there covers buildconf and phpize builds of bundled extensions later.
+if [ "$ID" -lt 70400 ] && ! grep -q 'AC_DEFUN(\[PKG_CHECK_MODULES' acinclude.m4; then
+    cat /usr/share/aclocal/pkg.m4 >> acinclude.m4
+fi
 ./buildconf --force
 # the tarball docker-php-source extracts later: the patched tree, before any build output
 tar -cJf /usr/src/php.tar.xz -C /usr/src php
@@ -102,6 +108,8 @@ export CFLAGS="$PHP_CFLAGS -fpermissive -Wno-error=incompatible-pointer-types -W
 export CXXFLAGS="$PHP_CFLAGS -fpermissive -std=c++17 -Wno-error=narrowing -Wno-deprecated-declarations -DOPENSSL_SUPPRESS_DEPRECATED"
 export CPPFLAGS="$PHP_CPPFLAGS"
 export LDFLAGS="$PHP_LDFLAGS"
+# ICU 75+ headers need C++17; intl's config.m4 adds its own -std=c++11 and appends ICU_CXXFLAGS after it
+export ICU_CXXFLAGS="-std=c++17"
 EOF
 . /usr/local/etc/php-build.env
 
