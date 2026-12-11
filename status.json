@@ -1,8 +1,324 @@
 {
   "5.6": {
+    "backports": [
+      {
+        "cve": "CVE-2019-13224",
+        "id": "CVE-2019-13224",
+        "patch": "php-builder/0096-Fix-CVE-2019-13224-don-t-allow-different-encodings-f.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0104-Fix-bug-78599-env_path_info-underflow-can-lead-to-RC.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3247",
+        "id": "GHSA-76gg-c692-v2mw",
+        "patch": "php-builder/0208-Increase-random-bytes-in-HTTP-Digest-authentication-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3824",
+        "id": "GHSA-jqcx-ccgc-xwhv",
+        "patch": "php-builder/0210-Fix-buffer-mismanagement-in-phar_dir_read.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3823",
+        "id": "GHSA-3qrf-m4j2-pcrr",
+        "patch": "php-builder/0211-Sanitize-libxml2-globals-before-parsing.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0216-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0216-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0218-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0221-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0223-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0226-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0227-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0228-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0232-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0233-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0234-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0236-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0246-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0247-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0248-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0251-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0255-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0255-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-0662",
+        "id": "GHSA-54hq-v5wp-fqgv",
+        "patch": "php-builder/0257-Introduce-max_multipart_body_parts-INI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0259-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0260-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0261-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0262-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0263-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0264-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0265-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0266-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0267-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0268-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0270-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0273-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0276-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0286-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0291-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0292-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0293-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0295-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0299-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-fire.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0301-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0303-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0305-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0306-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0309-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0310-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0315-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0316-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0318-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0319-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 357,
-      "arm64": 350
+      "amd64": 262,
+      "arm64": 336
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -16,11 +332,11 @@
     "php": "5.6.40",
     "php_eol": "2018-12-31",
     "php_support": "2017-01-19",
-    "pushed": "2026-12-11T13:05:43.667709Z",
-    "scanned": "2026-12-11T13:06:31Z",
+    "pushed": "2026-12-11T14:07:06.07784Z",
+    "scanned": "2026-12-11T14:07:54Z",
     "size": {
-      "amd64": 80799615,
-      "arm64": 81646997
+      "amd64": 81127575,
+      "arm64": 81648843
     },
     "vulns": {
       "CRITICAL": 1,
@@ -30,9 +346,354 @@
     }
   },
   "7.0": {
+    "backports": [
+      {
+        "cve": "CVE-2019-13224",
+        "id": "CVE-2019-13224",
+        "patch": "php-builder/0091-Fix-CVE-2019-13224-don-t-allow-different-encodings-f.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0101-Fix-bug-78599-env_path_info-underflow-can-lead-to-RC.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3824",
+        "id": "GHSA-jqcx-ccgc-xwhv",
+        "patch": "php-builder/0188-Fix-buffer-mismanagement-in-phar_dir_read.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3823",
+        "id": "GHSA-3qrf-m4j2-pcrr",
+        "patch": "php-builder/0189-Sanitize-libxml2-globals-before-parsing.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0192-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0192-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0194-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0196-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0198-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0200-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0201-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0202-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0206-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-dbli.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0209-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0210-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0211-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0213-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0218-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0219-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0220-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0221-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0222-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0226-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0226-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-0662",
+        "id": "GHSA-54hq-v5wp-fqgv",
+        "patch": "php-builder/0228-Introduce-max_multipart_body_parts-INI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0230-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0231-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0232-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0233-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0234-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0235-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0236-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0237-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0238-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0239-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0240-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0242-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0245-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1217",
+        "id": "GHSA-v8xr-gpvj-cx9g",
+        "patch": "php-builder/0255-Fix-GHSA-ghsa-v8xr-gpvj-cx9g-http-header-folding.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1734",
+        "id": "GHSA-pcmh-g36c-qc44",
+        "patch": "php-builder/0257-Fix-GHSA-pcmh-g36c-qc44-http-headers-without-colon.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1861",
+        "id": "GHSA-52jp-hrpf-2jff",
+        "patch": "php-builder/0258-Fix-GHSA-52jp-hrpf-2jff-http-redirect-location-trunc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0261-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-wg4p-4hqh-c3g9",
+        "patch": "php-builder/0262-Fix-GHSA-wg4p-4hqh-c3g9.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0265-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0266-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0267-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0269-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0273-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0275-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0277-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0278-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0281-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0282-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0287-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0288-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0289-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0291-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0359-Fix-GHSA-mmf9-xm3v-hg2x-quadratic-folded-header-conc.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 394,
-      "arm64": 324
+      "amd64": 411,
+      "arm64": 257
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -46,11 +707,11 @@
     "php": "7.0.33",
     "php_eol": "2019-01-10",
     "php_support": "2018-01-04",
-    "pushed": "2026-12-11T13:05:46.138975Z",
-    "scanned": "2026-12-11T13:06:37Z",
+    "pushed": "2026-12-11T14:07:09.320616Z",
+    "scanned": "2026-12-11T14:07:47Z",
     "size": {
-      "amd64": 79229292,
-      "arm64": 79741951
+      "amd64": 79229223,
+      "arm64": 79742091
     },
     "vulns": {
       "CRITICAL": 1,
@@ -60,9 +721,354 @@
     }
   },
   "7.1": {
+    "backports": [
+      {
+        "cve": "CVE-2019-18218",
+        "id": "CVE-2019-18218",
+        "patch": "php-builder/0051-Fix-libmagic-buffer-overflow-issue-CVE-2019-18218.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3824",
+        "id": "GHSA-jqcx-ccgc-xwhv",
+        "patch": "php-builder/0143-Fix-buffer-mismanagement-in-phar_dir_read.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3823",
+        "id": "GHSA-3qrf-m4j2-pcrr",
+        "patch": "php-builder/0144-Sanitize-libxml2-globals-before-parsing.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0148-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0148-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0150-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0152-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0154-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0156-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0157-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0158-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0162-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-dbli.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0165-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0166-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0167-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0169-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0175-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0176-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0177-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0178-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0179-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0183-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0183-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-0662",
+        "id": "GHSA-54hq-v5wp-fqgv",
+        "patch": "php-builder/0185-Introduce-max_multipart_body_parts-INI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0187-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0188-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0189-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0189-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0190-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0191-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0192-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0193-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0194-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0195-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0196-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0197-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0199-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0202-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1217",
+        "id": "GHSA-v8xr-gpvj-cx9g",
+        "patch": "php-builder/0212-Fix-GHSA-ghsa-v8xr-gpvj-cx9g-http-header-folding.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1734",
+        "id": "GHSA-pcmh-g36c-qc44",
+        "patch": "php-builder/0214-Fix-GHSA-pcmh-g36c-qc44-http-headers-without-colon.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1861",
+        "id": "GHSA-52jp-hrpf-2jff",
+        "patch": "php-builder/0215-Fix-GHSA-52jp-hrpf-2jff-http-redirect-location-trunc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0218-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-wg4p-4hqh-c3g9",
+        "patch": "php-builder/0219-Fix-GHSA-wg4p-4hqh-c3g9.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0222-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0223-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0224-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0226-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0228-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0230-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0232-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0233-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0236-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0237-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0242-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0243-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0244-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0246-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0306-Fix-GHSA-mmf9-xm3v-hg2x-quadratic-folded-header-conc.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
       "amd64": 281,
-      "arm64": 359
+      "arm64": 328
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -76,11 +1082,11 @@
     "php": "7.1.33",
     "php_eol": "2019-12-01",
     "php_support": "2018-12-01",
-    "pushed": "2026-12-11T13:05:51.497271Z",
-    "scanned": "2026-12-11T13:06:38Z",
+    "pushed": "2026-12-11T14:07:06.363595Z",
+    "scanned": "2026-12-11T14:07:51Z",
     "size": {
-      "amd64": 79794041,
-      "arm64": 80066502
+      "amd64": 79799230,
+      "arm64": 80067423
     },
     "vulns": {
       "CRITICAL": 1,
@@ -90,9 +1096,366 @@
     }
   },
   "7.2": {
+    "backports": [
+      {
+        "cve": "CVE-2023-0662",
+        "id": "GHSA-54hq-v5wp-fqgv",
+        "patch": "php-builder/0102-Introduce-max_multipart_body_parts-INI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3824",
+        "id": "GHSA-jqcx-ccgc-xwhv",
+        "patch": "php-builder/0108-Fix-buffer-mismanagement-in-phar_dir_read.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3823",
+        "id": "GHSA-3qrf-m4j2-pcrr",
+        "patch": "php-builder/0109-Sanitize-libxml2-globals-before-parsing.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0116-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0116-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0118-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0120-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0122-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0124-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0125-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0126-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0130-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-dbli.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0133-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0134-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0135-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0137-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14178",
+        "id": "GHSA-h96m-rvf9-jgm2",
+        "patch": "php-builder/0141-Fix-GHSA-h96m-rvf9-jgm2.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0143-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0144-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0145-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0146-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0147-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-9672",
+        "id": "CVE-2026-9672",
+        "patch": "php-builder/0151-libgd-patch-for-CVE-2026-9672.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0152-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0155-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0155-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0156-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0157-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0158-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0158-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0159-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0160-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0161-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0162-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0163-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0164-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0165-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0166-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0168-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17545",
+        "id": "GHSA-9f67-6fw4-hpfp",
+        "patch": "php-builder/0171-Fix-GHSA-9f67-6fw4-hpfp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0173-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1217",
+        "id": "GHSA-v8xr-gpvj-cx9g",
+        "patch": "php-builder/0183-Fix-GHSA-ghsa-v8xr-gpvj-cx9g-http-header-folding.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1734",
+        "id": "GHSA-pcmh-g36c-qc44",
+        "patch": "php-builder/0185-Fix-GHSA-pcmh-g36c-qc44-http-headers-without-colon.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1861",
+        "id": "GHSA-52jp-hrpf-2jff",
+        "patch": "php-builder/0186-Fix-GHSA-52jp-hrpf-2jff-http-redirect-location-trunc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0189-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-wg4p-4hqh-c3g9",
+        "patch": "php-builder/0190-Fix-GHSA-wg4p-4hqh-c3g9.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0193-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0194-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0195-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0197-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0199-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0201-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0203-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0206-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0207-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0211-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0212-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0213-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0215-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0262-Fix-GHSA-mmf9-xm3v-hg2x-quadratic-folded-header-conc.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 301,
-      "arm64": 391
+      "amd64": 307,
+      "arm64": 245
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -106,11 +1469,11 @@
     "php": "7.2.34",
     "php_eol": "2020-11-30",
     "php_support": "2019-11-30",
-    "pushed": "2026-12-11T13:05:56.607368Z",
-    "scanned": "2026-12-11T13:06:39Z",
+    "pushed": "2026-12-11T14:07:02.718444Z",
+    "scanned": "2026-12-11T14:07:49Z",
     "size": {
-      "amd64": 80517080,
-      "arm64": 80674482
+      "amd64": 80515756,
+      "arm64": 80674435
     },
     "vulns": {
       "CRITICAL": 1,
@@ -120,9 +1483,378 @@
     }
   },
   "7.3": {
+    "backports": [
+      {
+        "cve": "CVE-2023-0662",
+        "id": "GHSA-54hq-v5wp-fqgv",
+        "patch": "php-builder/0076-Introduce-max_multipart_body_parts-INI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3824",
+        "id": "GHSA-jqcx-ccgc-xwhv",
+        "patch": "php-builder/0082-Fix-buffer-mismanagement-in-phar_dir_read.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3823",
+        "id": "GHSA-3qrf-m4j2-pcrr",
+        "patch": "php-builder/0083-Sanitize-libxml2-globals-before-parsing.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0088-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0088-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0090-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0092-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0094-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0096-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0097-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0098-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0102-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-dbli.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0105-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0106-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0107-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0108-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0110-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14177",
+        "id": "GHSA-3237-qqm7-mfv7",
+        "patch": "php-builder/0117-Fix-GH-20584-Information-Leak-of-Memory.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14178",
+        "id": "GHSA-h96m-rvf9-jgm2",
+        "patch": "php-builder/0119-Fix-GHSA-h96m-rvf9-jgm2.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0120-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0123-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0124-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0125-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0126-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0127-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-9672",
+        "id": "CVE-2026-9672",
+        "patch": "php-builder/0131-libgd-patch-for-CVE-2026-9672.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0132-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0135-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0135-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0136-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0137-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0138-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0138-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0139-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0140-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0141-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0142-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0143-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0144-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0145-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0147-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0149-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0150-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17545",
+        "id": "GHSA-9f67-6fw4-hpfp",
+        "patch": "php-builder/0154-Fix-GHSA-9f67-6fw4-hpfp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1217",
+        "id": "GHSA-v8xr-gpvj-cx9g",
+        "patch": "php-builder/0156-Fix-GHSA-ghsa-v8xr-gpvj-cx9g-http-header-folding.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1734",
+        "id": "GHSA-pcmh-g36c-qc44",
+        "patch": "php-builder/0158-Fix-GHSA-pcmh-g36c-qc44-http-headers-without-colon.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1861",
+        "id": "GHSA-52jp-hrpf-2jff",
+        "patch": "php-builder/0159-Fix-GHSA-52jp-hrpf-2jff-http-redirect-location-trunc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0162-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-wg4p-4hqh-c3g9",
+        "patch": "php-builder/0163-Fix-GHSA-wg4p-4hqh-c3g9.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0166-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0167-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0168-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0171-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0173-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0176-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0177-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0181-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0182-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0183-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0185-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1218",
+        "id": "GHSA-r6x9-5r99-36j7",
+        "patch": "php-builder/0186-Partial-Fix-GHSA-r6x9-5r99-36j7-Various-packet-overr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0237-Fix-GHSA-mmf9-xm3v-hg2x-quadratic-folded-header-conc.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 300,
-      "arm64": 253
+      "amd64": 298,
+      "arm64": 369
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -136,11 +1868,11 @@
     "php": "7.3.33",
     "php_eol": "2021-12-06",
     "php_support": "2020-12-06",
-    "pushed": "2026-12-11T13:05:56.616237Z",
-    "scanned": "2026-12-11T13:06:32Z",
+    "pushed": "2026-12-11T14:07:10.833537Z",
+    "scanned": "2026-12-11T14:07:56Z",
     "size": {
-      "amd64": 80698435,
-      "arm64": 80854358
+      "amd64": 80698731,
+      "arm64": 80855222
     },
     "vulns": {
       "CRITICAL": 1,
@@ -150,9 +1882,402 @@
     }
   },
   "7.4": {
+    "backports": [
+      {
+        "cve": "CVE-2023-0662",
+        "id": "GHSA-54hq-v5wp-fqgv",
+        "patch": "php-builder/0059-Introduce-max_multipart_body_parts-INI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3824",
+        "id": "GHSA-jqcx-ccgc-xwhv",
+        "patch": "php-builder/0065-Fix-buffer-mismanagement-in-phar_dir_read.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2023-3823",
+        "id": "GHSA-3qrf-m4j2-pcrr",
+        "patch": "php-builder/0066-Sanitize-libxml2-globals-before-parsing.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0071-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0071-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0073-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-1874",
+        "id": "CVE-2024-1874",
+        "patch": "php-builder/0075-Add-proc_open-escaping-for-cmd-file-execution-Backpo.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0077-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5585",
+        "id": "GHSA-9fcc-425m-g385",
+        "patch": "php-builder/0079-Fix-GHSA-9fcc-425m-g385-bypass-CVE-2024-1874.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0080-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0083-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0084-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0085-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-9026",
+        "id": "GHSA-865w-9rf3-2wh5",
+        "patch": "php-builder/0086-Fix-GHSA-865w-9rf3-2wh5-FPM-Logs-from-childrens-may-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0091-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-dbli.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0093-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0094-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0095-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0096-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0098-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1217",
+        "id": "GHSA-v8xr-gpvj-cx9g",
+        "patch": "php-builder/0104-Fix-GHSA-ghsa-v8xr-gpvj-cx9g-http-header-folding.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1734",
+        "id": "GHSA-pcmh-g36c-qc44",
+        "patch": "php-builder/0105-Fix-GHSA-pcmh-g36c-qc44-http-headers-without-colon.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1861",
+        "id": "GHSA-52jp-hrpf-2jff",
+        "patch": "php-builder/0106-Fix-GHSA-52jp-hrpf-2jff-http-redirect-location-trunc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0107-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1219",
+        "id": "GHSA-p3x9-6h7p-cgfc",
+        "patch": "php-builder/0111-Fix-GHSA-p3x9-6h7p-cgfc-libxml-streams-wrong-content.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-wg4p-4hqh-c3g9",
+        "patch": "php-builder/0112-Fix-GHSA-wg4p-4hqh-c3g9.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0115-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0116-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0117-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14177",
+        "id": "GHSA-3237-qqm7-mfv7",
+        "patch": "php-builder/0119-Fix-GH-20584-Information-Leak-of-Memory.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14178",
+        "id": "GHSA-h96m-rvf9-jgm2",
+        "patch": "php-builder/0121-Fix-GHSA-h96m-rvf9-jgm2.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0122-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0124-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0125-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0126-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0127-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0129-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0131-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0135-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-9672",
+        "id": "CVE-2026-9672",
+        "patch": "php-builder/0136-libgd-patch-for-CVE-2026-9672.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0137-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0138-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0141-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0143-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1218",
+        "id": "GHSA-r6x9-5r99-36j7",
+        "patch": "php-builder/0145-Partial-Fix-GHSA-r6x9-5r99-36j7-Various-packet-overr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0149-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0150-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0151-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0152-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17545",
+        "id": "GHSA-9f67-6fw4-hpfp",
+        "patch": "php-builder/0153-Fix-GHSA-9f67-6fw4-hpfp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0154-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0160-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0160-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0161-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0162-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0163-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0163-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0164-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0165-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0166-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0167-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0168-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0169-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0170-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0171-Fix-GHSA-mmf9-xm3v-hg2x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0173-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 284,
-      "arm64": 353
+      "amd64": 289,
+      "arm64": 361
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -166,11 +2291,11 @@
     "php": "7.4.33",
     "php_eol": "2022-11-28",
     "php_support": "2021-11-28",
-    "pushed": "2026-12-11T13:05:55.673016Z",
-    "scanned": "2026-12-11T13:06:40Z",
+    "pushed": "2026-12-11T14:07:11.767045Z",
+    "scanned": "2026-12-11T14:07:47Z",
     "size": {
-      "amd64": 78858213,
-      "arm64": 79094347
+      "amd64": 78858084,
+      "arm64": 79094505
     },
     "vulns": {
       "CRITICAL": 1,
@@ -180,9 +2305,396 @@
     }
   },
   "8.0": {
+    "backports": [
+      {
+        "cve": "CVE-2024-2756",
+        "id": "GHSA-wpj3-hf5j-x4v4",
+        "patch": "php-builder/0046-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2022-31629",
+        "id": "CVE-2022-31629",
+        "patch": "php-builder/0046-Fix-GHSA-wpj3-hf5j-x4v4-__Host-__Secure-cookie-bypas.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-q6x7-frmf-grcw",
+        "patch": "php-builder/0048-Fix-bug-GHSA-q6x7-frmf-grcw-password_verify-can-erro.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-1874",
+        "id": "CVE-2024-1874",
+        "patch": "php-builder/0050-Add-proc_open-escaping-for-cmd-file-execution-Backpo.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5458",
+        "id": "GHSA-w8qr-v226-r27w",
+        "patch": "php-builder/0052-Fix-GHSA-w8qr-v226-r27w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-5585",
+        "id": "GHSA-9fcc-425m-g385",
+        "patch": "php-builder/0054-Fix-GHSA-9fcc-425m-g385-bypass-CVE-2024-1874.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-4577",
+        "id": "GHSA-3qgc-jrrr-25jv",
+        "patch": "php-builder/0055-Fix-GHSA-3qgc-jrrr-25jv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8925",
+        "id": "GHSA-9pqp-7h25-4f32",
+        "patch": "php-builder/0057-Fix-GHSA-9pqp-7h25-4f32.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8926",
+        "id": "GHSA-p99j-rfp4-xqvq",
+        "patch": "php-builder/0058-Fix-GHSA-p99j-rfp4-xqvq.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8927",
+        "id": "GHSA-94p6-54jq-9mwp",
+        "patch": "php-builder/0059-Fix-GHSA-94p6-54jq-9mwp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-9026",
+        "id": "GHSA-865w-9rf3-2wh5",
+        "patch": "php-builder/0060-Fix-GHSA-865w-9rf3-2wh5-FPM-Logs-from-childrens-may-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11236",
+        "id": "GHSA-5hqh-c84r-qjcv",
+        "patch": "php-builder/0063-Fix-GHSA-5hqh-c84r-qjcv-Integer-overflow-in-the-dbli.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11234",
+        "id": "GHSA-c5f2-jwm7-mmq2",
+        "patch": "php-builder/0065-Fix-GHSA-c5f2-jwm7-mmq2-stream-HTTP-fulluri-CRLF-inj.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8932",
+        "id": "GHSA-g665-fm4p-vhff",
+        "patch": "php-builder/0066-Fix-GHSA-g665-fm4p-vhff-OOB-access-in-ldap_escape.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-11233",
+        "id": "GHSA-r977-prxv-hc43",
+        "patch": "php-builder/0067-Fix-GHSA-r977-prxv-hc43.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-4w77-75f9-2c8w",
+        "patch": "php-builder/0068-Fix-GHSA-4w77-75f9-2c8w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2024-8929",
+        "id": "GHSA-h35g-vwh6-m678",
+        "patch": "php-builder/0071-Fix-GHSA-h35g-vwh6-m678-Mysqlnd-various-heap-buffer-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1217",
+        "id": "GHSA-v8xr-gpvj-cx9g",
+        "patch": "php-builder/0077-Fix-GHSA-ghsa-v8xr-gpvj-cx9g-http-header-folding.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1734",
+        "id": "GHSA-pcmh-g36c-qc44",
+        "patch": "php-builder/0078-Fix-GHSA-pcmh-g36c-qc44-http-headers-without-colon.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1861",
+        "id": "GHSA-52jp-hrpf-2jff",
+        "patch": "php-builder/0079-Fix-GHSA-52jp-hrpf-2jff-http-redirect-location-trunc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1736",
+        "id": "GHSA-hgf5-96fm-v528",
+        "patch": "php-builder/0080-Fix-GHSA-hgf5-96fm-v528-http-user-header-check-of-cr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1219",
+        "id": "GHSA-p3x9-6h7p-cgfc",
+        "patch": "php-builder/0084-Fix-GHSA-p3x9-6h7p-cgfc-libxml-streams-wrong-content.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-wg4p-4hqh-c3g9",
+        "patch": "php-builder/0085-Fix-GHSA-wg4p-4hqh-c3g9.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-6491",
+        "id": "GHSA-453j-q27h-5p8x",
+        "patch": "php-builder/0088-Fix-GHSA-453j-q27h-5p8x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1220",
+        "id": "GHSA-3cr5-j632-f35r",
+        "patch": "php-builder/0089-Fix-GHSA-3cr5-j632-f35r-Null-byte-in-hostnames.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1735",
+        "id": "GHSA-hrwm-9436-5mv3",
+        "patch": "php-builder/0090-Fix-GHSA-hrwm-9436-5mv3-pgsql-escaping-no-error-chec.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14177",
+        "id": "GHSA-3237-qqm7-mfv7",
+        "patch": "php-builder/0092-Fix-GH-20584-Information-Leak-of-Memory.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14178",
+        "id": "GHSA-h96m-rvf9-jgm2",
+        "patch": "php-builder/0094-Fix-GHSA-h96m-rvf9-jgm2.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-www2-q4fc-65wf",
+        "patch": "php-builder/0095-Fix-GHSA-www2-q4fc-65wf.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0097-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0098-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0099-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0100-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7259",
+        "id": "GHSA-wm6j-2649-pv75",
+        "patch": "php-builder/0101-GHSA-wm6j-2649-pv75-mbstring-Fix-null-pointer-derefe.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0102-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14179",
+        "id": "GHSA-w476-322c-wpvm",
+        "patch": "php-builder/0103-GHSA-w476-322c-wpvm-pdo_firebird-Fix-SQL-injection-v.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0104-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0107-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-9672",
+        "id": "CVE-2026-9672",
+        "patch": "php-builder/0108-libgd-patch-for-CVE-2026-9672.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0109-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0110-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0113-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0115-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1218",
+        "id": "GHSA-r6x9-5r99-36j7",
+        "patch": "php-builder/0117-Partial-Fix-GHSA-r6x9-5r99-36j7-Various-packet-overr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0119-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0120-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0121-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0122-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17545",
+        "id": "GHSA-9f67-6fw4-hpfp",
+        "patch": "php-builder/0123-Fix-GHSA-9f67-6fw4-hpfp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0124-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0132-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0132-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0133-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0134-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0135-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0135-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0136-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0137-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0138-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0139-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0140-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0141-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0142-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0143-Fix-GHSA-mmf9-xm3v-hg2x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0145-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 309,
-      "arm64": 386
+      "amd64": 505,
+      "arm64": 395
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -196,11 +2708,11 @@
     "php": "8.0.30",
     "php_eol": "2023-11-26",
     "php_support": "2022-11-26",
-    "pushed": "2026-12-11T13:05:42.405554Z",
-    "scanned": "2026-12-11T13:06:32Z",
+    "pushed": "2026-12-11T14:07:13.109465Z",
+    "scanned": "2026-12-11T14:08:14Z",
     "size": {
-      "amd64": 79815574,
-      "arm64": 79945430
+      "amd64": 79814375,
+      "arm64": 79947119
     },
     "vulns": {
       "CRITICAL": 1,
@@ -210,9 +2722,226 @@
     }
   },
   "8.1": {
+    "backports": [
+      {
+        "cve": "CVE-2026-6722",
+        "id": "GHSA-85c2-q967-79q5",
+        "patch": "php-builder/0046-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7261",
+        "id": "GHSA-m33r-qmcv-p97q",
+        "patch": "php-builder/0047-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7262",
+        "id": "GHSA-hmxp-6pc4-f3vv",
+        "patch": "php-builder/0048-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6735",
+        "id": "GHSA-7qg2-v9fj-4mwv",
+        "patch": "php-builder/0049-GHSA-7qg2-v9fj-4mwv-fpm-XSS-within-status-endpoint.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7259",
+        "id": "GHSA-wm6j-2649-pv75",
+        "patch": "php-builder/0050-GHSA-wm6j-2649-pv75-mbstring-Fix-null-pointer-derefe.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7568",
+        "id": "GHSA-96wq-48vp-hh57",
+        "patch": "php-builder/0051-GHSA-96wq-48vp-hh57-metaphone-Fix-signed-integer-ove.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14179",
+        "id": "GHSA-w476-322c-wpvm",
+        "patch": "php-builder/0052-GHSA-w476-322c-wpvm-pdo_firebird-Fix-SQL-injection-v.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-7258",
+        "id": "GHSA-m8rr-4c36-8gq4",
+        "patch": "php-builder/0053-GHSA-m8rr-4c36-8gq4-Consistently-pass-unsigned-char-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-92842",
+        "id": "GHSA-88hq-2827-7pg6",
+        "patch": "php-builder/0058-Fix-heap-buffer-overflow-in-convert-stream-filters-w.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-9672",
+        "id": "CVE-2026-9672",
+        "patch": "php-builder/0059-libgd-patch-for-CVE-2026-9672.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91768",
+        "id": "GHSA-62xp-839h-2637",
+        "patch": "php-builder/0060-Fix-GHSA-62xp-839h-2637-FastCGI-allowed_clients-comp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17543",
+        "id": "GHSA-7qpv-r5mr-78m4",
+        "patch": "php-builder/0061-Fix-SQL-injection-in-ext-pgsql-via-E-.-backslash-bre.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91769",
+        "id": "GHSA-vvx9-73fr-5jjx",
+        "patch": "php-builder/0064-Fix-GHSA-vvx9-73fr-5jjx-do-not-fall-back-to-CN-if-th.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91767",
+        "id": "GHSA-xr7j-rvgx-xq5p",
+        "patch": "php-builder/0066-Fix-GHSA-xr7j-rvgx-xq5p-OOB-read-in-php_openssl_matc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-1218",
+        "id": "GHSA-r6x9-5r99-36j7",
+        "patch": "php-builder/0068-Fix-GHSA-r6x9-5r99-36j7-Various-packet-overreads-in-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91766",
+        "id": "GHSA-fpwc-w8rq-cr92",
+        "patch": "php-builder/0069-Fix-GHSA-fpwc-w8rq-cr92-strip-credentials-from-user-.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-91765",
+        "id": "GHSA-rgrp-mwpx-f6rm",
+        "patch": "php-builder/0070-Fix-GHSA-rgrp-mwpx-f6rm-unbounded-recursion-in-ext-s.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2025-14181",
+        "id": "GHSA-cj93-vc83-wgqv",
+        "patch": "php-builder/0071-Fix-GHSA-cj93-vc83-wgqv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-6103",
+        "id": "GHSA-j3wh-g957-2m85",
+        "patch": "php-builder/0072-Fix-GHSA-j3wh-g957-2m85-phar-tar-entry-injection.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-17545",
+        "id": "GHSA-9f67-6fw4-hpfp",
+        "patch": "php-builder/0073-Fix-GHSA-9f67-6fw4-hpfp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "id": "GHSA-ch8v-r6jh-4vvr",
+        "patch": "php-builder/0074-Fix-GHSA-ch8v-r6jh-4vvr-encode-0xFF-in-FILTER_SANITI.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109619",
+        "id": "GHSA-6wmf-4rv5-p3rp",
+        "patch": "php-builder/0080-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-109618",
+        "id": "GHSA-w8hw-w9fx-j79w",
+        "patch": "php-builder/0080-Avoid-state-corruption-via-bailout.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-15353",
+        "id": "GHSA-q23r-hr55-xmpg",
+        "patch": "php-builder/0081-Fix-GHSA-q23r-hr55-xmpg.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128090",
+        "id": "GHSA-68fq-fh7h-f8gr",
+        "patch": "php-builder/0082-Fix-GHSA-68fq-fh7h-f8gr.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129538",
+        "id": "GHSA-5j3f-64r7-f564",
+        "patch": "php-builder/0083-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2019-11043",
+        "id": "CVE-2019-11043",
+        "patch": "php-builder/0083-Fix-GHSA-5j3f-64r7-f564.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129292",
+        "id": "GHSA-3mg3-cr28-46gc",
+        "patch": "php-builder/0084-Fix-GHSA-3mg3-cr28-46gc.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129289",
+        "id": "GHSA-qc49-hpvq-g2w6",
+        "patch": "php-builder/0085-Fix-GHSA-qc49-hpvq-g2w6.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129506",
+        "id": "GHSA-4646-p932-gw34",
+        "patch": "php-builder/0086-Fix-GHSA-4646-p932-gw34.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129496",
+        "id": "GHSA-gr4f-wgx5-jpfv",
+        "patch": "php-builder/0087-Fix-GHSA-gr4f-wgx5-jpfv.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-126714",
+        "id": "GHSA-fm2m-fjf5-v3cp",
+        "patch": "php-builder/0088-Fix-GHSA-fm2m-fjf5-v3cp.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-115560",
+        "id": "GHSA-658j-r8rw-q6mx",
+        "patch": "php-builder/0089-Fix-GHSA-658j-r8rw-q6mx.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-128064",
+        "id": "GHSA-f6gg-rchx-xw8j",
+        "patch": "php-builder/0090-Fix-GHSA-f6gg-rchx-xw8j.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-127960",
+        "id": "GHSA-mmf9-xm3v-hg2x",
+        "patch": "php-builder/0091-Fix-GHSA-mmf9-xm3v-hg2x.patch",
+        "since": "2026-12-11"
+      },
+      {
+        "cve": "CVE-2026-129291",
+        "id": "GHSA-jm4m-qfqx-967m",
+        "patch": "php-builder/0092-Fix-GHSA-jm4m-qfqx-967m.patch",
+        "since": "2026-12-11"
+      }
+    ],
     "build_seconds": {
-      "amd64": 222,
-      "arm64": 126
+      "amd64": 329,
+      "arm64": 497
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -226,11 +2955,11 @@
     "php": "8.1.34",
     "php_eol": "2025-12-31",
     "php_support": "2023-11-25",
-    "pushed": "2026-12-11T13:05:44.437024Z",
-    "scanned": "2026-12-11T13:06:38Z",
+    "pushed": "2026-12-11T14:07:03.05951Z",
+    "scanned": "2026-12-11T14:07:43Z",
     "size": {
-      "amd64": 89816756,
-      "arm64": 88799014
+      "amd64": 90451074,
+      "arm64": 89485696
     },
     "vulns": {
       "CRITICAL": 1,
@@ -241,8 +2970,8 @@
   },
   "8.2": {
     "build_seconds": {
-      "amd64": 169,
-      "arm64": 160
+      "amd64": 123,
+      "arm64": 170
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -256,11 +2985,11 @@
     "php": "8.2.36",
     "php_eol": "2026-12-31",
     "php_support": "2024-12-31",
-    "pushed": "2026-12-11T13:05:42.755279Z",
-    "scanned": "2026-12-11T13:06:39Z",
+    "pushed": "2026-12-11T14:07:07.304564Z",
+    "scanned": "2026-12-11T14:07:41Z",
     "size": {
-      "amd64": 90521150,
-      "arm64": 89521741
+      "amd64": 90520915,
+      "arm64": 89521652
     },
     "vulns": {
       "CRITICAL": 1,
@@ -271,8 +3000,8 @@
   },
   "8.3": {
     "build_seconds": {
-      "amd64": 125,
-      "arm64": 190
+      "amd64": 178,
+      "arm64": 176
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -286,11 +3015,11 @@
     "php": "8.3.37",
     "php_eol": "2027-12-31",
     "php_support": "2025-12-31",
-    "pushed": "2026-12-11T13:05:45.318195Z",
-    "scanned": "2026-12-11T13:06:40Z",
+    "pushed": "2026-12-11T14:07:04.111794Z",
+    "scanned": "2026-12-11T14:07:52Z",
     "size": {
-      "amd64": 91235026,
-      "arm64": 90221877
+      "amd64": 91234946,
+      "arm64": 90221738
     },
     "vulns": {
       "CRITICAL": 1,
@@ -301,8 +3030,8 @@
   },
   "8.4": {
     "build_seconds": {
-      "amd64": 219,
-      "arm64": 175
+      "amd64": 150,
+      "arm64": 186
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -316,11 +3045,11 @@
     "php": "8.4.28",
     "php_eol": "2028-12-31",
     "php_support": "2026-12-31",
-    "pushed": "2026-12-11T13:05:51.104573Z",
-    "scanned": "2026-12-11T13:06:38Z",
+    "pushed": "2026-12-11T14:07:06.662475Z",
+    "scanned": "2026-12-11T14:07:59Z",
     "size": {
-      "amd64": 94470440,
-      "arm64": 93083243
+      "amd64": 94470315,
+      "arm64": 93083324
     },
     "vulns": {
       "CRITICAL": 1,
@@ -331,8 +3060,8 @@
   },
   "8.5": {
     "build_seconds": {
-      "amd64": 204,
-      "arm64": 215
+      "amd64": 165,
+      "arm64": 202
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -346,11 +3075,11 @@
     "php": "8.5.13",
     "php_eol": "2029-12-31",
     "php_support": "2027-12-31",
-    "pushed": "2026-12-11T13:05:48.256927Z",
-    "scanned": "2026-12-11T13:06:26Z",
+    "pushed": "2026-12-11T14:07:11.746493Z",
+    "scanned": "2026-12-11T14:07:49Z",
     "size": {
-      "amd64": 96629170,
-      "arm64": 95145295
+      "amd64": 96628898,
+      "arm64": 95144958
     },
     "vulns": {
       "CRITICAL": 1,
@@ -361,8 +3090,8 @@
   },
   "8.6": {
     "build_seconds": {
-      "amd64": 198,
-      "arm64": 250
+      "amd64": 254,
+      "arm64": 241
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -382,11 +3111,11 @@
     "php": "8.6.0",
     "php_eol": "2030-12-31",
     "php_support": "2028-12-31",
-    "pushed": "2026-12-11T13:05:51.560935Z",
-    "scanned": "2026-12-11T13:06:37Z",
+    "pushed": "2026-12-11T14:07:06.45277Z",
+    "scanned": "2026-12-11T14:07:57Z",
     "size": {
-      "amd64": 95955916,
-      "arm64": 94374216
+      "amd64": 95955981,
+      "arm64": 94374271
     },
     "vulns": {
       "CRITICAL": 1,
