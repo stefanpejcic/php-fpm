@@ -85,8 +85,10 @@ if [ -d "$SRC/patches/$MM" ]; then
         if [ -e "$p" ]; then apply "$p" "openpanel/${p##*/}"; fi
     done
 fi
-# Debian's phpize looks for the libtool m4 files under its own prefix (/usr), ours is /usr/local
-sed -i 's|^aclocaldir="$prefix/share/aclocal"|aclocaldir="/usr/share/aclocal"|' /usr/src/php/scripts/phpize.in
+# Debian's phpize (system libtool patches, PHP < 7.2) looks for the libtool m4 files under its own prefix (/usr,
+# ours is /usr/local) and copies shtool from the Debian package; keep the shtool PHP installs in its build dir
+sed -i -e 's|^aclocaldir="$prefix/share/aclocal"|aclocaldir="/usr/share/aclocal"|' \
+       -e '/^FILES_BUILD=/s|/usr/bin/shtool|shtool|' /usr/src/php/scripts/phpize.in
 echo "==> applied $(wc -l < "$applied") patches, skipped $n_skip Debian packaging patches"
 rm -rf /tmp/php-builder /tmp/php-builder.tar.gz
 
