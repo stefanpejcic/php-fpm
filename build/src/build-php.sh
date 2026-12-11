@@ -117,6 +117,8 @@ export CFLAGS="$PHP_CFLAGS -fpermissive -Wno-error=incompatible-pointer-types -W
 export CXXFLAGS="$PHP_CFLAGS -fpermissive -std=c++17 -Wno-error=narrowing -Wno-deprecated-declarations -DOPENSSL_SUPPRESS_DEPRECATED"
 export CPPFLAGS="$PHP_CPPFLAGS"
 export LDFLAGS="$PHP_LDFLAGS"
+# configure scripts generated with the system libtool (PHP < 7.2) don't detect sed themselves
+export SED="$(command -v sed)"
 # ICU 75+ headers need C++17; intl's config.m4 adds its own -std=c++11 and appends ICU_CXXFLAGS after it
 export ICU_CXXFLAGS="-std=c++17"
 EOF

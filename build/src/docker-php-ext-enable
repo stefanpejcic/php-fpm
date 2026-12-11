@@ -84,11 +84,12 @@ for module in $modules; do
 	if [ -f "$module.so" ] && ! [ -f "$module" ]; then
 		moduleFile="$module.so"
 	fi
+	# openpanel/php-fpm: the file name with ".so", PHP < 7.2 can't load "extension=<name>" without it
 	if readelf --wide --syms "$moduleFile" | grep -q ' zend_extension_entry$'; then
 		# https://wiki.php.net/internals/extensions#loading_zend_extensions
-		line="zend_extension=$module"
+		line="zend_extension=$moduleFile"
 	else
-		line="extension=$module"
+		line="extension=$moduleFile"
 	fi
 
 	ext="$(basename "$module")"
