@@ -2,13 +2,32 @@
 # https://github.com/stefanpejcic/php-fpm
 
 ARG BASE_TAG=8.5-fpm-trixie
+# official: start from php:${BASE_TAG}. src: build PHP from source on debian:${SRC_DEBIAN}-slim with security
+# backports (EOL versions the official images no longer rebuild, see build/src/)
+ARG BASE_KIND=official
+ARG SRC_DEBIAN=trixie
 ARG COMPOSER_VERSION=2
 
 FROM composer/composer:${COMPOSER_VERSION}-bin AS composer
 FROM mlocati/php-extension-installer:2 AS ipe
 
-# ---- build: official php image + extensions, then the compiler toolchain is removed ----
-FROM php:${BASE_TAG} AS build
+FROM php:${BASE_TAG} AS base-official
+
+FROM debian:${SRC_DEBIAN}-slim AS base-src
+ARG PHP_VERSION
+# same environment as the official php images
+ENV PHPIZE_DEPS="autoconf dpkg-dev file g++ gcc libc-dev make pkg-config re2c" \
+    PHP_INI_DIR=/usr/local/etc/php \
+    PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
+    PHP_CPPFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
+    PHP_LDFLAGS="-Wl,-O1 -pie"
+COPY build/src/docker-php-* /usr/local/bin/
+COPY build/src/ /tmp/src/
+COPY patches/ /tmp/src/patches/
+RUN mkdir -p "$PHP_INI_DIR/conf.d" && bash /tmp/src/build-php.sh && rm -rf /tmp/src
+
+# ---- build: php base + extensions, then the compiler toolchain is removed ----
+FROM base-${BASE_KIND} AS build
 COPY --from=ipe /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
 COPY --from=composer /composer /usr/local/bin/composer
 COPY build/setup.sh /tmp/setup.sh
@@ -21,6 +40,7 @@ FROM scratch
 
 ARG PHP_VERSION=8.5
 ARG BASE_TAG
+ARG BASE_NAME=docker.io/library/php:${BASE_TAG}
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
 
@@ -36,7 +56,7 @@ LABEL org.opencontainers.image.title="openpanel/php-fpm:${PHP_VERSION}" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.base.name="docker.io/library/php:${BASE_TAG}" \
+      org.opencontainers.image.base.name="${BASE_NAME}" \
       maintainer="Stefan Pejcic <stefan@pejcic.rs>"
 
 # same environment the official php images set (lost by FROM scratch)

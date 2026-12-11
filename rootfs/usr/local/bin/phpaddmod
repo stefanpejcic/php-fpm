@@ -26,6 +26,8 @@ done
 export DEBIAN_FRONTEND=noninteractive
 . /etc/os-release
 case "$VERSION_CODENAME" in jessie|stretch|buster|bullseye) export IPE_GD_WITHOUTAVIF=1 ;; esac
+# PHP built from source: compiler flags old PHP needs with the current gcc/ICU/OpenSSL
+[ -f /usr/local/etc/php-build.env ] && . /usr/local/etc/php-build.env
 # the image ships without a compiler, bring it back on first use
 if ! command -v gcc >/dev/null 2>&1; then
     echo "Installing build tools..."

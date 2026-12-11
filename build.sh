@@ -18,15 +18,21 @@ build_one() {
     line="$(awk -v v="$v" '$1==v' versions.txt)"
     [ -n "$line" ] || { echo "Unknown version $v (see versions.txt)" >&2; exit 1; }
     read -r _ base fallback composer <<<"$line"
-    if [ "$fallback" != "-" ] && ! base_exists "$base"; then
+    local kind=official src=()
+    if [[ "$base" == src:* ]]; then
+        # EOL version: PHP built from source with security backports on debian:<release>-slim (build/src/)
+        kind=src
+        src=(--build-arg "SRC_DEBIAN=${base#src:}" --build-arg "BASE_NAME=docker.io/library/debian:${base#src:}-slim")
+        base="${base#src:}"   # BASE_TAG only names the unused php:<tag> stage, keep it a valid reference
+    elif [ "$fallback" != "-" ] && ! base_exists "$base"; then
         echo "php:$base not published yet, using php:$fallback"
         base="$fallback"
     fi
 
-    local args=(--build-arg "PHP_VERSION=$v" --build-arg "BASE_TAG=$base" --build-arg "COMPOSER_VERSION=$composer"
+    local args=(--build-arg "PHP_VERSION=$v" --build-arg "BASE_KIND=$kind" "${src[@]}" --build-arg "BASE_TAG=$base" --build-arg "COMPOSER_VERSION=$composer"
                 --build-arg "VCS_REF=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
                 --build-arg "BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)" -t "$IMAGE:$v")
-    echo "==> $IMAGE:$v  (php:$base, composer $composer)"
+    echo "==> $IMAGE:$v  ($([ $kind = src ] && echo "source build on debian:$base" || echo "php:$base"), composer $composer)"
     if [ "${PUSH:-0}" = 1 ]; then
         docker buildx build --platform "$PLATFORMS" --push "${args[@]}" .
     elif command -v docker >/dev/null; then

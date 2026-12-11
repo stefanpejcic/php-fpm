@@ -1,0 +1,51 @@
+# Patches from the php-builder series that are NOT applied: Debian packaging changes (paths, config locations,
+# php-config/phpize layout, ini defaults, system tzdata/libtool, non-Linux ports). The image keeps the upstream
+# layout of the official php images, which install-php-extensions and docker-php-ext-* expect.
+# One extended regex per line, matched against the patch file name without the leading number.
+^libtool_fixes
+^libtool2\.2
+^we_WANT_libtool
+^Include-all-libtool-files-from-phpize\.m4
+^In-phpize-also-copy-config\.guess
+^Add-pkg-config-m4-files-to-phpize-script
+^debian_quirks
+^extension_api
+^expose_all_built_and_installed_apis
+^Really-expand-libdir-datadir
+^temporary-path-fixes-for-multiarch
+^php-5\.4\.9-phpinfo
+^php-5\.4\.9-fixheader
+^php\.ini_securitynotes
+^Disable-garbage-collection-routine
+^Change-the-default-OPcache-optimization
+^php-fpm-man-section-and-cleanup
+^fpm-config
+^php-fpm-sysconfdir
+^php-fpm-do-reload-on-SIGHUP
+^php-fpm-m68k
+^hurd-noptrace
+^Don-t-use-hrtimers-on-GNU-Hurd
+^Fix-ZEND_MM_ALIGNMENT-on-m64k
+^php-5\.3\.9-mysqlnd
+^force_libmysqlclient_r
+^php-5\.4\.8-ldap_r
+^php-5\.4\.7-libdb
+^qdbm-is-usr_include_qdbm
+^recode_is_shared
+^no_apache_installed
+^Disable-apxs2-module-activation
+^Add-patch-to-install-php7-module-directly-to-APXS_LI
+^hack-phpdbg-to-explicitly-link-with-libedit
+^php-5\.2\.4-norpath
+^php-5\.2\.4-embed
+^dont-gitclean-in-build
+^XMLRPC-EPI-library-has-to-be-linked-as-lxmlrpc-epi
+^Add-support-for-use-of-the-system-timezone-database
+^Use-system-timezone
+^use_embedded_timezonedb
+^Remove-Canada-East-Saskatchewan
+^Accept-the-system-tzdata-version
+# depend on skipped patches above, nothing security related (Hurd build, build date in the header/tests)
+^Fix-ext-date-lib-parse_tz-PATH_MAX-HURD-FTBFS
+^Use-SOURCE_DATE_EPOCH-as-PHP_BUILD_DATE
+^Don-t-expect-the-build-date-in-the-version-and-phpin

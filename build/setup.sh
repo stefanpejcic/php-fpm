@@ -54,6 +54,8 @@ done
 # ---------------------------------------------------------------------------
 # 3. Extensions included by default
 # ---------------------------------------------------------------------------
+# PHP built from source (build/src/build-php.sh): compiler flags old PHP needs with the current gcc/ICU/OpenSSL
+[ -f /usr/local/etc/php-build.env ] && . /usr/local/etc/php-build.env
 # AVIF needs libaom/libavif built from source on old Debian releases, skip it there
 case "$CODENAME" in jessie|stretch|buster|bullseye) export IPE_GD_WITHOUTAVIF=1 ;; esac
 

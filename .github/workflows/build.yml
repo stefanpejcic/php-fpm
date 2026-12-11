@@ -14,7 +14,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["Dockerfile", "build/**", "rootfs/**", "versions.txt", "test.sh", ".github/workflows/build.yml"]
+    paths: ["Dockerfile", "build/**", "patches/**", "rootfs/**", "versions.txt", "test.sh", ".github/workflows/build.yml"]
 
 concurrency:
   group: build-${{ github.ref }}
@@ -47,11 +47,15 @@ jobs:
           while read -r v base fallback composer; do
             [[ -z "$v" || "$v" == \#* ]] && continue
             if [[ -n "${WANT// /}" && " $WANT " != *" $v "* ]]; then continue; fi
-            if [[ "$fallback" != "-" ]] && ! exists "$base"; then base="$fallback"; fi
+            kind=official; debian=""
+            if [[ "$base" == src:* ]]; then
+              # EOL version: PHP built from source with security backports (build/src/), base names the unused php stage
+              kind=src; debian="${base#src:}"; base="$debian"
+            elif [[ "$fallback" != "-" ]] && ! exists "$base"; then base="$fallback"; fi
             versions+=("\"$v\"")
             for arch in amd64 arm64; do
               runner=ubuntu-24.04; [[ $arch == arm64 ]] && runner=ubuntu-24.04-arm
-              rows+=("{\"version\":\"$v\",\"base\":\"$base\",\"composer\":\"$composer\",\"arch\":\"$arch\",\"runner\":\"$runner\"}")
+              rows+=("{\"version\":\"$v\",\"base\":\"$base\",\"kind\":\"$kind\",\"debian\":\"$debian\",\"composer\":\"$composer\",\"arch\":\"$arch\",\"runner\":\"$runner\"}")
             done
           done < versions.txt
           [[ ${#rows[@]} -gt 0 ]] || { echo "no matching versions"; exit 1; }
@@ -87,14 +91,21 @@ jobs:
           printf '%s\n' \
             --build-arg PHP_VERSION=${{ matrix.version }} \
             --build-arg BASE_TAG=${{ matrix.base }} \
+            --build-arg BASE_KIND=${{ matrix.kind }} \
             --build-arg COMPOSER_VERSION=${{ matrix.composer }} \
             --build-arg VCS_REF=${GITHUB_SHA::7} \
             --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) > build.args
+          if [ "${{ matrix.kind }}" = src ]; then
+            printf '%s\n' --build-arg SRC_DEBIAN=${{ matrix.debian }} \
+              --build-arg BASE_NAME=docker.io/library/debian:${{ matrix.debian }}-slim >> build.args
+          fi
           docker buildx build --pull --load $(cat build.args) -t test:${{ matrix.version }} . 2>&1 | tee build.log
           FULL=1 ./test.sh test:${{ matrix.version }} 2>&1 | tee test.log
           mkdir -p digests && echo $(( $(date +%s) - start )) > digests/${{ matrix.arch }}.seconds
 
+      # only main publishes; a run on another branch builds and tests
       - name: Push by digest (same build, from cache)
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -eo pipefail
@@ -117,6 +128,7 @@ jobs:
           echo "::error title=${{ matrix.version }} ${{ matrix.arch }} failed ($f)::$msg"
 
       - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
           name: digest-${{ matrix.version }}-${{ matrix.arch }}
           path: digests/
@@ -124,7 +136,7 @@ jobs:
 
   publish:
     needs: [matrix, build]
-    if: always() && needs.matrix.result == 'success'
+    if: always() && needs.matrix.result == 'success' && github.ref == 'refs/heads/main'
     name: publish ${{ matrix.version }}
     runs-on: ubuntu-24.04
     strategy:
@@ -154,7 +166,7 @@ jobs:
   # Report only, never blocks: EOL Debian/PHP versions always have unfixable CVEs.
   scan:
     needs: [matrix, publish]
-    if: always() && needs.matrix.result == 'success'
+    if: always() && needs.matrix.result == 'success' && github.ref == 'refs/heads/main'
     name: scan ${{ matrix.version }}
     runs-on: ubuntu-24.04
     permissions:
@@ -239,7 +251,7 @@ jobs:
   # Writes the status table in README.md (data kept in status.json, so partial runs keep the other rows)
   report:
     needs: [matrix, scan]
-    if: always() && needs.matrix.result == 'success'
+    if: always() && needs.matrix.result == 'success' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
