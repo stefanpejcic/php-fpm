@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge this run's build/scan results into status.json and render the README status table.
+"""Merge this run's build/scan results into status.json and render the README status and backports tables.
 
 Usage: report.py <artifacts-dir>
   <artifacts-dir>/scan-<v>/scan.json           written by the scan job
@@ -23,6 +23,7 @@ STATUS = os.path.join(ROOT, "status.json")
 README = os.path.join(ROOT, "README.md")
 IMAGE = os.environ.get("IMAGE", "openpanel/php-fpm")
 START, END = "<!-- status:start -->", "<!-- status:end -->"
+BP_START, BP_END = "<!-- backports:start -->", "<!-- backports:end -->"
 
 
 def get_json(url):
@@ -88,6 +89,49 @@ def versions():
 
 def mb(n):
     return f"{n / 1024 / 1024:.0f} MB" if n else "-"
+
+
+def version_ranges(vs, order):
+    """["7.0", "7.1", "7.2", "8.0"] -> "7.0 – 7.2, 8.0" (runs of consecutive versions in versions.txt order)"""
+    idx = sorted(order.index(v) for v in vs)
+    runs, out = [], []
+    for i in idx:
+        if runs and i == runs[-1][-1] + 1:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    for r in runs:
+        a, b = order[r[0]], order[r[-1]]
+        out.append(a if a == b else (f"{a}, {b}" if len(r) == 2 else f"{a} – {b}"))
+    return ", ".join(out)
+
+
+def backports_table(status, order):
+    """one row per advisory: CVE, GHSA, the tags that carry the fix and the day it first shipped"""
+    rows = {}
+    for v, r in status.items():
+        for b in r.get("backports") or []:
+            e = rows.setdefault(b["id"], {"cve": b.get("cve"), "versions": set(), "since": b["since"]})
+            e["versions"].add(v)
+            e["cve"] = e["cve"] or b.get("cve")
+            e["since"] = min(e["since"], b["since"])
+    if not rows:
+        return "_No backported advisories yet._"
+    lines = [
+        f"<details>\n<summary><b>{len(rows)} advisories</b> backported to the EOL tags (click to expand)</summary>\n",
+        "| CVE | PHP advisory | Fixed in tags | Shipped since |",
+        "|---|---|---|---|",
+    ]
+    def order_key(kv):  # newest first, then CVE by year/number, advisories without a CVE last
+        i, e = kv
+        n = tuple(int(x) for x in e["cve"].split("-")[1:]) if e["cve"] else (0, 0)
+        return (e["since"], bool(e["cve"]), n, i)
+
+    for i, e in sorted(rows.items(), key=order_key, reverse=True):
+        cve = f"[{e['cve']}](https://www.cve.org/CVERecord?id={e['cve']})" if e["cve"] else "-"
+        ghsa = f"[{i}](https://github.com/php/php-src/security/advisories/{i})" if i.startswith("GHSA-") else "-"
+        lines.append(f"| {cve} | {ghsa} | {version_ranges(e['versions'], order)} | {e['since']} |")
+    return "\n".join(lines) + "\n\n</details>"
 
 
 def main(art):
@@ -181,7 +225,9 @@ def main(art):
 
     with open(README) as f:
         readme = f.read()
-    readme = re.sub(re.escape(START) + r".*?" + re.escape(END), START + "\n" + table + "\n" + END, readme, flags=re.S)
+    readme = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: START + "\n" + table + "\n" + END, readme, flags=re.S)
+    bp = backports_table(status, vs)
+    readme = re.sub(re.escape(BP_START) + r".*?" + re.escape(BP_END), lambda m: BP_START + "\n" + bp + "\n" + BP_END, readme, flags=re.S)
     with open(README, "w") as f:
         f.write(readme)
 

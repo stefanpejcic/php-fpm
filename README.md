@@ -1,238 +1,36 @@
-# PHP-FPM Docker images for PHP 5.6 to 8.6 (Debian, amd64 + arm64)
+# PHP-FPM Docker images, PHP 5.6 to 8.6
 
 [![Build](https://github.com/stefanpejcic/php-fpm/actions/workflows/build.yml/badge.svg)](https://github.com/stefanpejcic/php-fpm/actions/workflows/build.yml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/openpanel/php-fpm)](https://hub.docker.com/r/openpanel/php-fpm)
 [![Platforms](https://img.shields.io/badge/platforms-linux%2Famd64%20%7C%20linux%2Farm64-blue)](https://hub.docker.com/r/openpanel/php-fpm/tags)
-[![PHP](https://img.shields.io/badge/PHP-5.6%20%E2%80%93%208.6-777bb4)](#supported-tags)
+[![PHP](https://img.shields.io/badge/PHP-5.6%20%E2%80%93%208.6-777bb4)](#tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**`openpanel/php-fpm`** is a set of slim, fast-starting **PHP-FPM Docker images** based on **Debian**, one tag per PHP version from **PHP 5.6 to PHP 8.6**, built for **amd64 and arm64** (Apple Silicon, AWS Graviton, Raspberry Pi 4/5) and **rebuilt every night** with the latest PHP patch release and Debian security updates. The EOL versions (PHP 5.6 to 8.1) are **compiled from source on current Debian with security backports** applied, so they keep getting fixes after upstream stopped.
-
-They are used by [OpenPanel](https://openpanel.com) to run PHP for every hosting account, and work standalone with **Docker, Docker Compose, Podman (also rootless) and Kubernetes**, behind **nginx, Apache, Caddy, OpenResty or Traefik**. Good for **WordPress, Laravel, Symfony, Drupal, Joomla, Magento, WooCommerce** and **legacy PHP 5.6 / 7.x applications**.
+Slim, fast-starting **PHP-FPM images on Debian 13**, one tag per PHP version, **amd64 + arm64**, **rebuilt every night**.
+EOL versions (5.6 – 8.1) are compiled from source with **security backports**.
+Used by [OpenPanel](https://openpanel.com); works with Docker, Compose, Podman (rootless too) and Kubernetes.
 
 ```bash
 docker run -d --name php -m 512m -v ./site:/var/www/html -p 9000:9000 openpanel/php-fpm:8.4
 ```
 
+**Highlights**
+
+- ⚡ Ready in ~0.5 s: no init system, no cron, no `chown -R`
+- 📦 ~70–90 MB download, no compiler toolchain
+- 🧮 FPM pool auto-sized from the container memory limit
+- 🧩 20+ extensions, Composer, `phpaddmod imagick` for more
+- 🛡️ Old PHP still patched, every build tested and Trivy-scanned
+
 ## Contents
 
-- [Why this image](#why-this-image)
-- [Supported tags](#supported-tags)
-- [Quick start](#quick-start)
-- [Included PHP extensions and tools](#included-php-extensions-and-tools)
-- [Configuration](#configuration)
-- [PHP-FPM pool sizing](#php-fpm-pool-sizing)
-- [Webserver examples](#webserver-examples)
-- [Security patches for EOL PHP](#security-patches-for-eol-php)
-- [Status and security scan](#status-and-security-scan)
-- [FAQ](#faq)
-- [Building](#building)
+[Tags](#tags) · [Quick start](#quick-start) · [Extensions](#extensions) · [Configuration](#configuration) · [Pool sizing](#pool-sizing) · [Webservers](#webservers) · [EOL PHP patches](#security-patches-for-eol-php) · [Backported CVEs](#backported-cves) · [FAQ](#faq) · [Building](#building)
 
-## Why this image
+## Tags
 
-- **Fast start, ready in a few hundred milliseconds**: one small shell script writes the pool config and `exec`s php-fpm. No init system, no cron, no `chown -R` of your files, no startup hooks.
-- **Small**: built on the [official `php` images](https://hub.docker.com/_/php) (EOL versions: same layout, built from source), compiler toolchain removed, squashed to one layer, about **70-90 MB download**.
-- **Auto-tuned PHP-FPM**: `pm.max_children` and spare servers are calculated from the container memory limit at every start.
-- **Batteries included**: 20+ common extensions (gd, intl, redis, apcu, opcache, zip, pdo_mysql, pdo_pgsql...), Composer, and one-command extension installs (`phpaddmod imagick`).
-- **Old PHP still patched**: PHP 5.6, 7.0-7.4, 8.0 and 8.1 are built from source on Debian 13 (trixie) with the security backports maintained for EOL PHP, plus our own, so legacy apps keep running on supported system libraries (OpenSSL 3, current libxml2, curl...). See [Security patches for EOL PHP](#security-patches-for-eol-php).
-- **Multi-arch**: native amd64 and arm64 builds, both tested before a tag is published.
-- **Transparent**: every build is tested and scanned with Trivy, results are published in the [status table](#status-and-security-scan).
+`openpanel/php-fpm:<version>`, each tag is multi-arch and follows the latest patch release of that PHP version. There is **no `latest` tag** on purpose: pin your version.
 
-## Supported tags
-
-| Tag | PHP | Debian base | Notes |
-|---|---|---|---|
-| `openpanel/php-fpm:8.6` | 8.6 | trixie | |
-| `openpanel/php-fpm:8.5` | 8.5 | trixie | |
-| `openpanel/php-fpm:8.4` | 8.4 | trixie | |
-| `openpanel/php-fpm:8.3` | 8.3 | trixie | |
-| `openpanel/php-fpm:8.2` | 8.2 | trixie | |
-| `openpanel/php-fpm:8.1` | 8.1 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:8.0` | 8.0 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:7.4` | 7.4 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:7.3` | 7.3 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:7.2` | 7.2 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:7.1` | 7.1 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:7.0` | 7.0 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-| `openpanel/php-fpm:5.6` | 5.6 | trixie | PHP EOL, built from source with [security backports](#security-patches-for-eol-php) |
-
-Every tag is multi-arch (`linux/amd64`, `linux/arm64`) and always points to the latest patch release of that PHP version. There is deliberately **no `latest` tag**: pin the PHP version your app needs. Exact versions, sizes and scan results are in the [status table](#status-and-security-scan).
-
-## Quick start
-
-### Docker
-
-```bash
-docker run -d --name php \
-  -m 512m \
-  -v ./site:/var/www/html \
-  -p 9000:9000 \
-  openpanel/php-fpm:8.4
-```
-
-Point your webserver's FastCGI to `php:9000` (see [webserver examples](#webserver-examples)).
-
-### Docker Compose
-
-A complete PHP-FPM + nginx example is in [`examples/`](examples/) ([`docker-compose.yml`](examples/docker-compose.yml), [`nginx.conf`](examples/nginx.conf)): `cd examples && docker compose up -d`, then open http://localhost:8080.
-
-```yaml
-services:
-  php:
-    image: openpanel/php-fpm:8.4
-    volumes:
-      - ./site:/var/www/html
-      - ./php.ini:/usr/local/etc/php/php.ini:ro   # optional
-    deploy:
-      resources:
-        limits:
-          memory: 1G                              # the FPM pool is sized from this
-```
-
-### Podman
-
-```bash
-podman run -d --name php -m 512m -v ./site:/var/www/html:Z -p 9000:9000 docker.io/openpanel/php-fpm:8.4
-```
-
-Works with rootless Podman: root inside the container maps to your unprivileged user on the host, so files written by PHP belong to you.
-
-## Included PHP extensions and tools
-
-**Extensions enabled by default** (on every version unless noted):
-`apcu` `bcmath` `calendar` `exif` `ftp` `gd` (jpeg, png, webp, freetype; avif on 8.1+) `gettext` `igbinary` `intl` `msgpack` `mysqli` `opcache` `pcntl` `pdo_mysql` `pdo_pgsql` `pgsql` `redis` `sodium` `tidy` `uuid` `yaml` `zip`, plus everything compiled into PHP (`curl`, `mbstring`, `openssl`, `pdo_sqlite`, `xml`, ...).
-
-**Install more** (imagick, soap, xdebug, memcached, mongodb... anything [install-php-extensions](https://github.com/mlocati/docker-php-extension-installer) supports):
-
-```bash
-docker exec php phpaddmod imagick soap    # install (compiles if needed) and enable
-docker exec php phpdelmod imagick         # disable
-docker exec php kill -USR2 1              # reload php-fpm to apply
-```
-
-Extensions installed at runtime live in the container, so recreating it drops them. For a permanent set, build your own image `FROM openpanel/php-fpm:8.4` and run `phpaddmod` in it.
-
-**Tools**: `composer` (2.x, 2.2 LTS on PHP < 7.2), `install-php-extensions`, `curl`, `unzip`, `less`, `ps`.
-
-## Configuration
-
-| What | How |
-|---|---|
-| php.ini | mount at `/usr/local/etc/php/php.ini`, extra snippets in `/usr/local/etc/php/conf.d/*.ini` |
-| Document root | `/var/www/html` (working directory) |
-| Listen | port `9000`, or a unix socket with `PHPFPM_LISTEN` |
-| Pool user | `root` by default (`--allow-to-run-as-root` is added automatically), `APP_USER=www-data` for an unprivileged pool |
-| Logs | php-fpm and PHP errors go to stderr (`docker logs`), no access log (the webserver already logs requests) |
-| Health check | FastCGI `/ping` answers `pong`, status page at `/status/php-fpm` |
-| ionCube Loader | mount the loader for your PHP version at `/usr/local/lib/php/extensions/ioncube_loader.so` and a `conf.d/docker-php-ext-ioncube.ini` with `zend_extension=/usr/local/lib/php/extensions/ioncube_loader.so` |
-| WP-CLI | mount `wp-cli.phar` at `/usr/local/bin/wp`, then `docker exec php wp --allow-root ...` |
-
-### Environment variables
-
-| Variable | Default | |
-|---|---|---|
-| `APP_USER` / `APP_GROUP` | root | user the workers run as |
-| `PHPFPM_LISTEN` | port | `port` (:9000), `socket` (`/run/php/php-fpm-X.Y/www.sock`), or any port / socket path |
-| `PHPFPM_PM` | dynamic | `dynamic`, `static` or `ondemand` |
-| `PHPFPM_MAX_REQUESTS` | 500 | worker is recycled after this many requests |
-| `PHPFPM_WORKER_MB` | 64 | average RAM per worker used by the pool formula |
-| `PHPFPM_RESERVE_MB` | 64 | RAM kept for the master process and opcache |
-| `PHPFPM_MAX_CHILDREN_CAP` | 256 | upper limit for `pm.max_children` |
-| `PHPFPM_MAX_CHILDREN`, `PHPFPM_START_SERVERS`, `PHPFPM_MIN_SPARE_SERVERS`, `PHPFPM_MAX_SPARE_SERVERS` | calculated | fixed values instead of the formula |
-
-## PHP-FPM pool sizing
-
-At every start the entrypoint reads the container memory limit (`/sys/fs/cgroup/memory.max`, set by `docker run -m` or the compose `memory` limit; host RAM when unlimited) and writes the pool config:
-
-```
-pm.max_children      = (RAM - 64MB) / 64MB   (min 2, max 256)
-pm.start_servers     = max_children / 4      (min 2)
-pm.min_spare_servers = max_children / 8      (min 1)
-pm.max_spare_servers = max_children / 2
-```
-
-| Container memory | max_children | start_servers | spare servers |
-|---|---|---|---|
-| 512 MB | 7 | 2 | 1-3 |
-| 1 GB | 15 | 3 | 1-7 |
-| 2 GB | 31 | 7 | 3-15 |
-
-The result is printed in the log: `[openpanel] PHP 8.5.12 | 1024MB | user root | listen 9000 | max_children=15 start=3 spare=1-7`.
-
-- Only memory counts, not CPU. The values are calculated on start; a `USR2` reload (e.g. after a php.ini change) keeps them.
-- `memory_limit` comes from your php.ini. The formula assumes 64 MB per worker on average; if every worker hits a large `memory_limit` at once, the kernel kills a worker (OOM), not the whole container. Raise `PHPFPM_WORKER_MB` for a more conservative pool.
-
-Config files in `/usr/local/etc/php-fpm.d/` are read alphabetically, later wins: `www.conf` / `docker.conf` / `zz-docker.conf` from the official image, `zz-openpanel.conf` with this image's defaults (listen 9000, `clear_env = no`, stderr logging, `/ping`, `pm = dynamic`, `pm.max_requests = 500`, `pm.process_idle_timeout = 10s`), and `zz-runtime.conf` written at start (user, listen, pool size).
-
-## Webserver examples
-
-**nginx**
-
-```nginx
-location ~ \.php$ {
-    include fastcgi_params;
-    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-    fastcgi_pass php:9000;
-}
-```
-
-**Apache** (`mod_proxy_fcgi`)
-
-```apache
-<FilesMatch "\.php$">
-    SetHandler "proxy:fcgi://php:9000"
-</FilesMatch>
-```
-
-**Caddy**
-
-```caddy
-example.com {
-    root * /var/www/html
-    php_fastcgi php:9000
-    file_server
-}
-```
-
-The webserver needs the same files at the same path (`/var/www/html`), e.g. the same volume mounted in both containers.
-
-## Security patches for EOL PHP
-
-PHP 5.6, 7.0-7.4, 8.0 and 8.1 no longer get releases from php.net. The official images for 5.6-8.0 are frozen on archived Debian releases (stretch, buster, bullseye) whose system libraries get no fixes either, and the 8.1 image stays on its last release (8.1.34) without the fixes published since. Instead of using those images, the EOL tags are built like this (the same idea as CloudLinux alt-php or the Debian/Ubuntu ESM packages):
-
-1. **Current base**: `debian:trixie-slim`, so OpenSSL, libxml2, curl, zlib, ICU... are supported Debian packages that get security updates with every nightly build.
-2. **Upstream source**: the last php.net release of that version (`php-7.4.33.tar.xz`...), checked against its sha256 ([`build/src/sources.txt`](build/src/sources.txt)).
-3. **Security backports**: the patch stack of [shivammathur/php-builder](https://github.com/shivammathur/php-builder) (`config/patches/<version>/series`), which follows the [Sury](https://deb.sury.org) Debian packages and adds its own backports of every fix released for the supported PHP branches, plus build fixes for current OpenSSL, ICU, libxml2 and gcc. It is pinned to a commit in [`build/src/php-builder.ref`](build/src/php-builder.ref); bumping that line picks up new fixes.
-4. **Upstream layout**: Debian packaging patches from that stack (config paths, `php-config`/`phpize` layout, ini defaults, system tzdata...) are left out ([`build/src/skip-patches.txt`](build/src/skip-patches.txt), [`revert-patches.txt`](build/src/revert-patches.txt)), so the image looks like an official `php:X.Y-fpm` image and `docker-php-ext-*`, `install-php-extensions` and `phpaddmod` work the same.
-5. **Our own patches**: a fix that isn't in the stack yet goes in [`patches/<version>/`](patches/), applied last; each one carries a regression test that fails without it.
-6. **Same flags as the official images**: configure options of the last official `php:X.Y-fpm` image ([`build/src/build-php.sh`](build/src/build-php.sh)). The patched source is kept as `/usr/src/php.tar.xz`, so bundled extensions installed later (gd, intl, soap, zip...) are patched too.
-
-Every build fails if a patch stops applying, and the image is tested with [`test.sh`](test.sh) on amd64 and arm64 before it is published.
-
-**What is applied** to a given image:
-
-```bash
-docker run --rm --entrypoint cat openpanel/php-fpm:7.4 /usr/local/share/php-patches/7.4.txt
-```
-
-One line per patch: the patch, a tab, and the advisories it fixes, taken from the patch header (only for patches that change code, not the ones that only add or adapt tests), e.g.
-
-```
-php-builder/0160-Avoid-state-corruption-via-bailout.patch	CVE-2026-109618 CVE-2026-109619 GHSA-6wmf-4rv5-p3rp GHSA-w8hw-w9fx-j79w
-```
-
-The build workflow keeps them in [`status.json`](status.json) as `backports` (each advisory, its CVE, the patch and the day it first shipped), and the [OpenPanel vulnerability page](https://openpanel.com/security/vulnerabilities/) marks those PHP CVEs as patched in our images.
-
-**Limits**: backports are best effort. Some fixes are partial on old branches (marked as such in the patch name or message), PHP 5.6 and 7.x code paths differ from the branches the fixes were written for, and bundled libraries in old PHP (e.g. PCRE in 5.6-7.2) are older than Debian's. Treat EOL versions as legacy: keep sites on them isolated and move them to a supported PHP version when you can.
-
-## Status and security scan
-
-Updated by every build: PHP and Debian version, PHP upstream support, compressed download size, when the tag was pushed, how long the build took, and a [Trivy](https://trivy.dev) vulnerability scan of the published image (amd64).
-
-- **Vulns C / H / M / L**: critical / high / medium / low findings in the image's Debian packages.
-- **Fixable C/H**: critical/high findings that already have a fix in Debian, the only ones that need action (normally the next nightly build picks them up).
-- PHP itself is compiled from source, not a Debian package, so PHP CVEs are not counted here. For EOL versions see [Security patches for EOL PHP](#security-patches-for-eol-php); the **PHP support** column shows upstream support.
-- Full findings: *Security → Code scanning* (high/critical with a fix available) and each workflow run's summary.
+The table is updated by every build:
 
 <!-- status:start -->
 | Tag | PHP | Debian | PHP support | Download amd64 / arm64 | Built (UTC) | Build time | Vulns C / H / M / L | Fixable C/H | Extensions |
@@ -253,45 +51,325 @@ Updated by every build: PHP and Debian version, PHP upstream support, compressed
 
 _Updated automatically by the build workflow, last run 2026-12-11 14:10 UTC._
 <!-- status:end -->
+<details>
+<summary>What the columns mean</summary>
+
+- **PHP support**: upstream php.net support. ⛔ EOL versions are built from source with [backports](#security-patches-for-eol-php).
+- **Vulns C / H / M / L**: [Trivy](https://trivy.dev) findings (critical / high / medium / low) in the image's Debian packages (amd64). PHP itself is built from source, so PHP CVEs are not counted here.
+- **Fixable C/H**: critical/high findings with a Debian fix available; normally the next nightly build picks them up.
+- **Extensions**: whether every default extension loaded in the test.
+- Full findings: *Security → Code scanning* and each workflow run's summary.
+
+</details>
+
+## Quick start
+
+**Docker**
+
+```bash
+docker run -d --name php -m 512m -v ./site:/var/www/html -p 9000:9000 openpanel/php-fpm:8.4
+```
+
+Then point your webserver's FastCGI to `php:9000` ([examples](#webservers)).
+
+**Docker Compose**: full PHP-FPM + nginx example in [`examples/`](examples/) (`cd examples && docker compose up -d`, open http://localhost:8080).
+
+```yaml
+services:
+  php:
+    image: openpanel/php-fpm:8.4
+    volumes:
+      - ./site:/var/www/html
+      - ./php.ini:/usr/local/etc/php/php.ini:ro   # optional
+    deploy:
+      resources:
+        limits:
+          memory: 1G                              # the FPM pool is sized from this
+```
+
+**Podman** (rootless works: files written by PHP belong to your host user)
+
+```bash
+podman run -d --name php -m 512m -v ./site:/var/www/html:Z -p 9000:9000 docker.io/openpanel/php-fpm:8.4
+```
+
+## Extensions
+
+**Enabled by default:**
+`apcu` `bcmath` `calendar` `exif` `ftp` `gd` `gettext` `igbinary` `intl` `msgpack` `mysqli` `opcache` `pcntl` `pdo_mysql` `pdo_pgsql` `pgsql` `redis` `sodium` `tidy` `uuid` `yaml` `zip`
+plus everything built into PHP (`curl`, `mbstring`, `openssl`, `pdo_sqlite`, `xml`...). `gd` has jpeg, png, webp, freetype, and avif on 8.1+.
+
+**Add more** (anything [install-php-extensions](https://github.com/mlocati/docker-php-extension-installer) supports):
+
+```bash
+docker exec php phpaddmod imagick soap    # install and enable
+docker exec php phpdelmod imagick         # disable
+docker exec php kill -USR2 1              # reload php-fpm
+```
+
+Runtime installs are lost when the container is recreated. For a permanent set, build `FROM openpanel/php-fpm:8.4` and run `phpaddmod` there.
+
+**Tools:** `composer` (2.2 LTS on PHP < 7.2), `install-php-extensions`, `curl`, `unzip`, `less`, `ps`.
+
+## Configuration
+
+| What | How |
+|---|---|
+| php.ini | mount `/usr/local/etc/php/php.ini`, snippets in `/usr/local/etc/php/conf.d/*.ini` |
+| Document root | `/var/www/html` |
+| Listen | port `9000`, or a unix socket via `PHPFPM_LISTEN` |
+| Pool user | `root` (default), or `APP_USER=www-data` |
+| Logs | stderr (`docker logs`), no access log |
+| Health check | FastCGI `/ping` → `pong`, status at `/status/php-fpm` |
+| ionCube | mount the loader at `/usr/local/lib/php/extensions/ioncube_loader.so` + an ini with `zend_extension=` pointing to it |
+| WP-CLI | mount `wp-cli.phar` at `/usr/local/bin/wp`, run `docker exec php wp --allow-root ...` |
+
+**Environment variables**
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `APP_USER` / `APP_GROUP` | `root` | user the workers run as |
+| `PHPFPM_LISTEN` | `port` | `port` (:9000), `socket` (`/run/php/php-fpm-X.Y/www.sock`), or a custom port / socket path |
+| `PHPFPM_PM` | `dynamic` | `dynamic`, `static` or `ondemand` |
+| `PHPFPM_MAX_REQUESTS` | `500` | recycle a worker after N requests |
+| `PHPFPM_WORKER_MB` | `64` | average RAM per worker (pool formula) |
+| `PHPFPM_RESERVE_MB` | `64` | RAM kept for master + opcache |
+| `PHPFPM_MAX_CHILDREN_CAP` | `256` | upper limit for `pm.max_children` |
+| `PHPFPM_MAX_CHILDREN`, `PHPFPM_START_SERVERS`, `PHPFPM_MIN_SPARE_SERVERS`, `PHPFPM_MAX_SPARE_SERVERS` | calculated | fixed values instead of the formula |
+
+## Pool sizing
+
+On every start the pool is sized from the container memory limit (`docker run -m` / compose `memory`; host RAM if unlimited):
+
+```
+pm.max_children      = (RAM - 64MB) / 64MB   (min 2, max 256)
+pm.start_servers     = max_children / 4      (min 2)
+pm.min_spare_servers = max_children / 8      (min 1)
+pm.max_spare_servers = max_children / 2
+```
+
+| Memory | max_children | start | spare |
+|---|---|---|---|
+| 512 MB | 7 | 2 | 1–3 |
+| 1 GB | 15 | 3 | 1–7 |
+| 2 GB | 31 | 7 | 3–15 |
+
+The result is logged: `[openpanel] PHP 8.5.12 | 1024MB | user root | listen 9000 | max_children=15 start=3 spare=1-7`.
+
+<details>
+<summary>Details</summary>
+
+- Only memory counts, not CPU. A `USR2` reload keeps the calculated values.
+- `memory_limit` comes from your php.ini. If many workers hit a large limit at once, the kernel kills a worker, not the container. Raise `PHPFPM_WORKER_MB` for a more conservative pool.
+- Pool configs in `/usr/local/etc/php-fpm.d/` are read alphabetically, later wins: the official `www.conf` / `docker.conf` / `zz-docker.conf`, then `zz-openpanel.conf` (image defaults: listen 9000, `clear_env = no`, stderr logs, `/ping`, `pm.max_requests = 500`, `pm.process_idle_timeout = 10s`), then `zz-runtime.conf` (written at start: user, listen, pool size).
+
+</details>
+
+## Webservers
+
+The webserver needs the same files at the same path (`/var/www/html`), e.g. the same volume in both containers.
+
+<details open>
+<summary><b>nginx</b></summary>
+
+```nginx
+location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_pass php:9000;
+}
+```
+
+</details>
+
+<details>
+<summary><b>Apache</b> (mod_proxy_fcgi)</summary>
+
+```apache
+<FilesMatch "\.php$">
+    SetHandler "proxy:fcgi://php:9000"
+</FilesMatch>
+```
+
+</details>
+
+<details>
+<summary><b>Caddy</b></summary>
+
+```caddy
+example.com {
+    root * /var/www/html
+    php_fastcgi php:9000
+    file_server
+}
+```
+
+</details>
+
+## Security patches for EOL PHP
+
+PHP 5.6 – 8.1 get no more releases from php.net, and the official images for them sit on archived Debian releases. Our EOL tags are built differently (same idea as CloudLinux alt-php or Debian/Ubuntu ESM):
+
+| Step | What |
+|---|---|
+| Base | `debian:trixie-slim`, so OpenSSL, libxml2, curl, ICU... get Debian security updates every night |
+| Source | last php.net release, sha256-checked ([`sources.txt`](build/src/sources.txt)) |
+| Backports | patch stack from [shivammathur/php-builder](https://github.com/shivammathur/php-builder) (follows [Sury](https://deb.sury.org)), pinned in [`php-builder.ref`](build/src/php-builder.ref) |
+| Layout | Debian packaging patches left out ([`skip-patches.txt`](build/src/skip-patches.txt), [`revert-patches.txt`](build/src/revert-patches.txt)), so it behaves like official `php:X.Y-fpm` |
+| Own fixes | [`patches/<version>/`](patches/), applied last, each with a regression test |
+| Flags | same configure options as the official images ([`build-php.sh`](build/src/build-php.sh)); patched source kept as `/usr/src/php.tar.xz` |
+
+A build fails if any patch stops applying, and every image is tested on amd64 and arm64 before publishing.
+
+**See what's applied** in an image (one line per patch, with the advisories it fixes):
+
+```bash
+docker run --rm --entrypoint cat openpanel/php-fpm:7.4 /usr/local/share/php-patches/7.4.txt
+```
+
+```
+php-builder/0160-Avoid-state-corruption-via-bailout.patch	CVE-2026-109618 CVE-2026-109619 GHSA-6wmf-4rv5-p3rp GHSA-w8hw-w9fx-j79w
+```
+
+The same data is kept in [`status.json`](status.json) (`backports`), and the [OpenPanel vulnerability page](https://openpanel.com/security/vulnerabilities/) marks those CVEs as patched.
+
+### Backported CVEs
+
+Security fixes in the EOL images that php.net never released for those versions. *Shipped since* is the first nightly build that contained the fix. Updated by every build.
+
+<!-- backports:start -->
+<details>
+<summary><b>71 advisories</b> backported to the EOL tags (click to expand)</summary>
+
+| CVE | PHP advisory | Fixed in tags | Shipped since |
+|---|---|---|---|
+| [CVE-2026-129538](https://www.cve.org/CVERecord?id=CVE-2026-129538) | [GHSA-5j3f-64r7-f564](https://github.com/php/php-src/security/advisories/GHSA-5j3f-64r7-f564) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-129506](https://www.cve.org/CVERecord?id=CVE-2026-129506) | [GHSA-4646-p932-gw34](https://github.com/php/php-src/security/advisories/GHSA-4646-p932-gw34) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-129496](https://www.cve.org/CVERecord?id=CVE-2026-129496) | [GHSA-gr4f-wgx5-jpfv](https://github.com/php/php-src/security/advisories/GHSA-gr4f-wgx5-jpfv) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-129292](https://www.cve.org/CVERecord?id=CVE-2026-129292) | [GHSA-3mg3-cr28-46gc](https://github.com/php/php-src/security/advisories/GHSA-3mg3-cr28-46gc) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-129291](https://www.cve.org/CVERecord?id=CVE-2026-129291) | [GHSA-jm4m-qfqx-967m](https://github.com/php/php-src/security/advisories/GHSA-jm4m-qfqx-967m) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-129289](https://www.cve.org/CVERecord?id=CVE-2026-129289) | [GHSA-qc49-hpvq-g2w6](https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-128090](https://www.cve.org/CVERecord?id=CVE-2026-128090) | [GHSA-68fq-fh7h-f8gr](https://github.com/php/php-src/security/advisories/GHSA-68fq-fh7h-f8gr) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-128064](https://www.cve.org/CVERecord?id=CVE-2026-128064) | [GHSA-f6gg-rchx-xw8j](https://github.com/php/php-src/security/advisories/GHSA-f6gg-rchx-xw8j) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-127960](https://www.cve.org/CVERecord?id=CVE-2026-127960) | [GHSA-mmf9-xm3v-hg2x](https://github.com/php/php-src/security/advisories/GHSA-mmf9-xm3v-hg2x) | 7.0 – 8.1 | 2026-12-11 |
+| [CVE-2026-126714](https://www.cve.org/CVERecord?id=CVE-2026-126714) | [GHSA-fm2m-fjf5-v3cp](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-115560](https://www.cve.org/CVERecord?id=CVE-2026-115560) | [GHSA-658j-r8rw-q6mx](https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-109619](https://www.cve.org/CVERecord?id=CVE-2026-109619) | [GHSA-6wmf-4rv5-p3rp](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-109618](https://www.cve.org/CVERecord?id=CVE-2026-109618) | [GHSA-w8hw-w9fx-j79w](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-92842](https://www.cve.org/CVERecord?id=CVE-2026-92842) | [GHSA-88hq-2827-7pg6](https://github.com/php/php-src/security/advisories/GHSA-88hq-2827-7pg6) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-91769](https://www.cve.org/CVERecord?id=CVE-2026-91769) | [GHSA-vvx9-73fr-5jjx](https://github.com/php/php-src/security/advisories/GHSA-vvx9-73fr-5jjx) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-91768](https://www.cve.org/CVERecord?id=CVE-2026-91768) | [GHSA-62xp-839h-2637](https://github.com/php/php-src/security/advisories/GHSA-62xp-839h-2637) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-91767](https://www.cve.org/CVERecord?id=CVE-2026-91767) | [GHSA-xr7j-rvgx-xq5p](https://github.com/php/php-src/security/advisories/GHSA-xr7j-rvgx-xq5p) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-91766](https://www.cve.org/CVERecord?id=CVE-2026-91766) | [GHSA-fpwc-w8rq-cr92](https://github.com/php/php-src/security/advisories/GHSA-fpwc-w8rq-cr92) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-91765](https://www.cve.org/CVERecord?id=CVE-2026-91765) | [GHSA-rgrp-mwpx-f6rm](https://github.com/php/php-src/security/advisories/GHSA-rgrp-mwpx-f6rm) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-17545](https://www.cve.org/CVERecord?id=CVE-2026-17545) | [GHSA-9f67-6fw4-hpfp](https://github.com/php/php-src/security/advisories/GHSA-9f67-6fw4-hpfp) | 7.2 – 8.1 | 2026-12-11 |
+| [CVE-2026-17543](https://www.cve.org/CVERecord?id=CVE-2026-17543) | [GHSA-7qpv-r5mr-78m4](https://github.com/php/php-src/security/advisories/GHSA-7qpv-r5mr-78m4) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-15353](https://www.cve.org/CVERecord?id=CVE-2026-15353) | [GHSA-q23r-hr55-xmpg](https://github.com/php/php-src/security/advisories/GHSA-q23r-hr55-xmpg) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-9672](https://www.cve.org/CVERecord?id=CVE-2026-9672) | - | 7.2 – 8.1 | 2026-12-11 |
+| [CVE-2026-7568](https://www.cve.org/CVERecord?id=CVE-2026-7568) | [GHSA-96wq-48vp-hh57](https://github.com/php/php-src/security/advisories/GHSA-96wq-48vp-hh57) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-7262](https://www.cve.org/CVERecord?id=CVE-2026-7262) | [GHSA-hmxp-6pc4-f3vv](https://github.com/php/php-src/security/advisories/GHSA-hmxp-6pc4-f3vv) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-7261](https://www.cve.org/CVERecord?id=CVE-2026-7261) | [GHSA-m33r-qmcv-p97q](https://github.com/php/php-src/security/advisories/GHSA-m33r-qmcv-p97q) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-7259](https://www.cve.org/CVERecord?id=CVE-2026-7259) | [GHSA-wm6j-2649-pv75](https://github.com/php/php-src/security/advisories/GHSA-wm6j-2649-pv75) | 8.0, 8.1 | 2026-12-11 |
+| [CVE-2026-7258](https://www.cve.org/CVERecord?id=CVE-2026-7258) | [GHSA-m8rr-4c36-8gq4](https://github.com/php/php-src/security/advisories/GHSA-m8rr-4c36-8gq4) | 7.0 – 8.1 | 2026-12-11 |
+| [CVE-2026-6735](https://www.cve.org/CVERecord?id=CVE-2026-6735) | [GHSA-7qg2-v9fj-4mwv](https://github.com/php/php-src/security/advisories/GHSA-7qg2-v9fj-4mwv) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-6722](https://www.cve.org/CVERecord?id=CVE-2026-6722) | [GHSA-85c2-q967-79q5](https://github.com/php/php-src/security/advisories/GHSA-85c2-q967-79q5) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2026-6103](https://www.cve.org/CVERecord?id=CVE-2026-6103) | [GHSA-j3wh-g957-2m85](https://github.com/php/php-src/security/advisories/GHSA-j3wh-g957-2m85) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2025-14181](https://www.cve.org/CVERecord?id=CVE-2025-14181) | [GHSA-cj93-vc83-wgqv](https://github.com/php/php-src/security/advisories/GHSA-cj93-vc83-wgqv) | 5.6 – 8.1 | 2026-12-11 |
+| [CVE-2025-14179](https://www.cve.org/CVERecord?id=CVE-2025-14179) | [GHSA-w476-322c-wpvm](https://github.com/php/php-src/security/advisories/GHSA-w476-322c-wpvm) | 8.0, 8.1 | 2026-12-11 |
+| [CVE-2025-14178](https://www.cve.org/CVERecord?id=CVE-2025-14178) | [GHSA-h96m-rvf9-jgm2](https://github.com/php/php-src/security/advisories/GHSA-h96m-rvf9-jgm2) | 7.2 – 8.0 | 2026-12-11 |
+| [CVE-2025-14177](https://www.cve.org/CVERecord?id=CVE-2025-14177) | [GHSA-3237-qqm7-mfv7](https://github.com/php/php-src/security/advisories/GHSA-3237-qqm7-mfv7) | 7.3 – 8.0 | 2026-12-11 |
+| [CVE-2025-6491](https://www.cve.org/CVERecord?id=CVE-2025-6491) | [GHSA-453j-q27h-5p8x](https://github.com/php/php-src/security/advisories/GHSA-453j-q27h-5p8x) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2025-1861](https://www.cve.org/CVERecord?id=CVE-2025-1861) | [GHSA-52jp-hrpf-2jff](https://github.com/php/php-src/security/advisories/GHSA-52jp-hrpf-2jff) | 7.0 – 8.0 | 2026-12-11 |
+| [CVE-2025-1736](https://www.cve.org/CVERecord?id=CVE-2025-1736) | [GHSA-hgf5-96fm-v528](https://github.com/php/php-src/security/advisories/GHSA-hgf5-96fm-v528) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2025-1735](https://www.cve.org/CVERecord?id=CVE-2025-1735) | [GHSA-hrwm-9436-5mv3](https://github.com/php/php-src/security/advisories/GHSA-hrwm-9436-5mv3) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2025-1734](https://www.cve.org/CVERecord?id=CVE-2025-1734) | [GHSA-pcmh-g36c-qc44](https://github.com/php/php-src/security/advisories/GHSA-pcmh-g36c-qc44) | 7.0 – 8.0 | 2026-12-11 |
+| [CVE-2025-1220](https://www.cve.org/CVERecord?id=CVE-2025-1220) | [GHSA-3cr5-j632-f35r](https://github.com/php/php-src/security/advisories/GHSA-3cr5-j632-f35r) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2025-1219](https://www.cve.org/CVERecord?id=CVE-2025-1219) | [GHSA-p3x9-6h7p-cgfc](https://github.com/php/php-src/security/advisories/GHSA-p3x9-6h7p-cgfc) | 7.4, 8.0 | 2026-12-11 |
+| [CVE-2025-1218](https://www.cve.org/CVERecord?id=CVE-2025-1218) | [GHSA-r6x9-5r99-36j7](https://github.com/php/php-src/security/advisories/GHSA-r6x9-5r99-36j7) | 7.3 – 8.1 | 2026-12-11 |
+| [CVE-2025-1217](https://www.cve.org/CVERecord?id=CVE-2025-1217) | [GHSA-v8xr-gpvj-cx9g](https://github.com/php/php-src/security/advisories/GHSA-v8xr-gpvj-cx9g) | 7.0 – 8.0 | 2026-12-11 |
+| [CVE-2024-11236](https://www.cve.org/CVERecord?id=CVE-2024-11236) | [GHSA-5hqh-c84r-qjcv](https://github.com/php/php-src/security/advisories/GHSA-5hqh-c84r-qjcv) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-11234](https://www.cve.org/CVERecord?id=CVE-2024-11234) | [GHSA-c5f2-jwm7-mmq2](https://github.com/php/php-src/security/advisories/GHSA-c5f2-jwm7-mmq2) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-11233](https://www.cve.org/CVERecord?id=CVE-2024-11233) | [GHSA-r977-prxv-hc43](https://github.com/php/php-src/security/advisories/GHSA-r977-prxv-hc43) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-9026](https://www.cve.org/CVERecord?id=CVE-2024-9026) | [GHSA-865w-9rf3-2wh5](https://github.com/php/php-src/security/advisories/GHSA-865w-9rf3-2wh5) | 7.4, 8.0 | 2026-12-11 |
+| [CVE-2024-8932](https://www.cve.org/CVERecord?id=CVE-2024-8932) | [GHSA-g665-fm4p-vhff](https://github.com/php/php-src/security/advisories/GHSA-g665-fm4p-vhff) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-8929](https://www.cve.org/CVERecord?id=CVE-2024-8929) | [GHSA-h35g-vwh6-m678](https://github.com/php/php-src/security/advisories/GHSA-h35g-vwh6-m678) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-8927](https://www.cve.org/CVERecord?id=CVE-2024-8927) | [GHSA-94p6-54jq-9mwp](https://github.com/php/php-src/security/advisories/GHSA-94p6-54jq-9mwp) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-8926](https://www.cve.org/CVERecord?id=CVE-2024-8926) | [GHSA-p99j-rfp4-xqvq](https://github.com/php/php-src/security/advisories/GHSA-p99j-rfp4-xqvq) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-8925](https://www.cve.org/CVERecord?id=CVE-2024-8925) | [GHSA-9pqp-7h25-4f32](https://github.com/php/php-src/security/advisories/GHSA-9pqp-7h25-4f32) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-5585](https://www.cve.org/CVERecord?id=CVE-2024-5585) | [GHSA-9fcc-425m-g385](https://github.com/php/php-src/security/advisories/GHSA-9fcc-425m-g385) | 7.4, 8.0 | 2026-12-11 |
+| [CVE-2024-5458](https://www.cve.org/CVERecord?id=CVE-2024-5458) | [GHSA-w8qr-v226-r27w](https://github.com/php/php-src/security/advisories/GHSA-w8qr-v226-r27w) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-4577](https://www.cve.org/CVERecord?id=CVE-2024-4577) | [GHSA-3qgc-jrrr-25jv](https://github.com/php/php-src/security/advisories/GHSA-3qgc-jrrr-25jv) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-2756](https://www.cve.org/CVERecord?id=CVE-2024-2756) | [GHSA-wpj3-hf5j-x4v4](https://github.com/php/php-src/security/advisories/GHSA-wpj3-hf5j-x4v4) | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2024-1874](https://www.cve.org/CVERecord?id=CVE-2024-1874) | - | 7.4, 8.0 | 2026-12-11 |
+| [CVE-2023-3824](https://www.cve.org/CVERecord?id=CVE-2023-3824) | [GHSA-jqcx-ccgc-xwhv](https://github.com/php/php-src/security/advisories/GHSA-jqcx-ccgc-xwhv) | 5.6 – 7.4 | 2026-12-11 |
+| [CVE-2023-3823](https://www.cve.org/CVERecord?id=CVE-2023-3823) | [GHSA-3qrf-m4j2-pcrr](https://github.com/php/php-src/security/advisories/GHSA-3qrf-m4j2-pcrr) | 5.6 – 7.4 | 2026-12-11 |
+| [CVE-2023-3247](https://www.cve.org/CVERecord?id=CVE-2023-3247) | [GHSA-76gg-c692-v2mw](https://github.com/php/php-src/security/advisories/GHSA-76gg-c692-v2mw) | 5.6 | 2026-12-11 |
+| [CVE-2023-0662](https://www.cve.org/CVERecord?id=CVE-2023-0662) | [GHSA-54hq-v5wp-fqgv](https://github.com/php/php-src/security/advisories/GHSA-54hq-v5wp-fqgv) | 5.6 – 7.4 | 2026-12-11 |
+| [CVE-2022-31629](https://www.cve.org/CVERecord?id=CVE-2022-31629) | - | 5.6 – 8.0 | 2026-12-11 |
+| [CVE-2019-18218](https://www.cve.org/CVERecord?id=CVE-2019-18218) | - | 7.1 | 2026-12-11 |
+| [CVE-2019-13224](https://www.cve.org/CVERecord?id=CVE-2019-13224) | - | 5.6, 7.0 | 2026-12-11 |
+| [CVE-2019-11043](https://www.cve.org/CVERecord?id=CVE-2019-11043) | - | 5.6 – 8.1 | 2026-12-11 |
+| - | [GHSA-www2-q4fc-65wf](https://github.com/php/php-src/security/advisories/GHSA-www2-q4fc-65wf) | 5.6 – 8.0 | 2026-12-11 |
+| - | [GHSA-wg4p-4hqh-c3g9](https://github.com/php/php-src/security/advisories/GHSA-wg4p-4hqh-c3g9) | 7.0 – 8.0 | 2026-12-11 |
+| - | [GHSA-q6x7-frmf-grcw](https://github.com/php/php-src/security/advisories/GHSA-q6x7-frmf-grcw) | 5.6 – 8.0 | 2026-12-11 |
+| - | [GHSA-ch8v-r6jh-4vvr](https://github.com/php/php-src/security/advisories/GHSA-ch8v-r6jh-4vvr) | 5.6 – 8.1 | 2026-12-11 |
+| - | [GHSA-4w77-75f9-2c8w](https://github.com/php/php-src/security/advisories/GHSA-4w77-75f9-2c8w) | 5.6 – 8.0 | 2026-12-11 |
+
+</details>
+<!-- backports:end -->
+
+> [!WARNING]
+> Backports are best effort: some fixes are partial on old branches, and bundled libraries in old PHP (e.g. PCRE in 5.6 – 7.2) are older than Debian's. Keep EOL sites isolated and upgrade when you can.
 
 ## FAQ
 
-**How do I run PHP 5.6 or PHP 7.x in Docker today?**
-Use `openpanel/php-fpm:5.6`, `:7.0` ... `:7.4` (or `:8.0`, `:8.1`). The official images for these versions are no longer updated and sit on archived Debian releases. These tags are compiled from source on Debian 13 with security backports and rebuilt nightly, so system libraries get Debian updates and PHP gets the backported fixes ([how](#security-patches-for-eol-php)). Backports are best effort, so still treat them as legacy and isolate them.
+<details>
+<summary><b>How do I run PHP 5.6 or 7.x in Docker today?</b></summary>
 
-**How do I install a PHP extension in a running container?**
-`docker exec <container> phpaddmod <extension>` (e.g. `imagick`, `soap`, `xdebug`, `memcached`), then reload with `kill -USR2 1` inside the container, or restart it.
+Use `openpanel/php-fpm:5.6`, `:7.0` … `:7.4`, `:8.0` or `:8.1`. They're built from source on Debian 13 with [security backports](#security-patches-for-eol-php) and rebuilt nightly.
+</details>
 
-**Does it work on ARM64 (Apple Silicon, AWS Graviton, Raspberry Pi)?**
-Yes. Every tag is a multi-arch manifest for `linux/amd64` and `linux/arm64`, built and tested natively on both.
+<details>
+<summary><b>How is this different from the official <code>php:fpm</code> image?</b></summary>
 
-**How is this different from the official `php:fpm` image?**
-It starts from the official image (EOL versions: built from source in the same layout, with security backports on current Debian) and adds: common extensions preinstalled, Composer, memory-based pool tuning, unix socket mode, `phpaddmod`/`phpdelmod`, no compiler toolchain (smaller), nightly rebuilds, and a published Trivy scan.
+It starts from the official image (EOL versions: same layout, built from source) and adds common extensions, Composer, memory-based pool tuning, unix socket mode, `phpaddmod`/`phpdelmod`, no compiler toolchain, nightly rebuilds and a published Trivy scan.
+</details>
 
-**Why is there no `latest` tag?**
-Upgrading the PHP minor version can break applications. Pin the version you need, e.g. `openpanel/php-fpm:8.4`; it still gets every 8.4.x patch release automatically.
+<details>
+<summary><b>Why is there no <code>latest</code> tag?</b></summary>
 
-**How do I run php-fpm as a non-root user?**
-Set `APP_USER=www-data` (and optionally `APP_GROUP`). Root is the default because with rootless Podman/Docker, root in the container is already your unprivileged host user, and it avoids file permission issues on bind mounts.
+A PHP minor upgrade can break apps. Pin e.g. `:8.4`; you still get every 8.4.x patch automatically.
+</details>
 
-**How do I use a unix socket instead of TCP port 9000?**
-Set `PHPFPM_LISTEN=socket` (listens on `/run/php/php-fpm-X.Y/www.sock`) or `PHPFPM_LISTEN=/path/to.sock`, and share the directory with the webserver container.
+<details>
+<summary><b>Why root by default? How do I run as non-root?</b></summary>
 
-**Can I use it with WordPress, Laravel or Composer projects?**
-Yes. Mount the project at `/var/www/html`, point the webserver at it, and use `docker exec php composer install` or WP-CLI (`wp`). The extensions WordPress and Laravel need are included.
+With rootless Podman/Docker, root in the container is already your unprivileged host user, and it avoids permission issues on bind mounts. For a non-root pool set `APP_USER=www-data` (optionally `APP_GROUP`).
+</details>
 
-**Does it support ionCube Loader?**
-Yes, mount the loader `.so` for your PHP version and an ini that enables it (see [Configuration](#configuration)). ionCube doesn't publish a loader for PHP 8.0.
+<details>
+<summary><b>How do I use a unix socket?</b></summary>
 
-**How fast does it start?**
-Usually 0.3-0.7 s from `docker run` to accepting FastCGI connections.
+`PHPFPM_LISTEN=socket` (→ `/run/php/php-fpm-X.Y/www.sock`) or `PHPFPM_LISTEN=/path/to.sock`, and share the directory with the webserver container.
+</details>
+
+<details>
+<summary><b>WordPress, Laravel, Composer, ionCube?</b></summary>
+
+Yes. Mount the project at `/var/www/html`; required extensions are included; use `docker exec php composer install` or WP-CLI. For ionCube see [Configuration](#configuration) (there is no ionCube loader for PHP 8.0).
+</details>
+
+<details>
+<summary><b>ARM64 (Apple Silicon, Graviton, Raspberry Pi)?</b></summary>
+
+Yes, every tag is a multi-arch manifest, built and tested natively on both architectures.
+</details>
 
 ## Building
 
-- **GitHub Actions** ([`.github/workflows/build.yml`](.github/workflows/build.yml)): every night at 02:00 UTC, on push to `main`, and manually from *Actions → Build and publish → Run workflow* (optionally only some versions, e.g. `8.4 8.5`). Each version is built natively on amd64 and arm64 runners, tested with [`test.sh`](test.sh), published as a multi-arch tag, scanned with Trivy, and the status table above is updated.
-- **Locally**: `./build.sh 8.4` (docker or podman), `./build.sh all`, `PUSH=1 ./build.sh 8.4` for a multi-arch push. Test with `./test.sh openpanel/php-fpm:8.4`.
-- PHP versions and their base images are listed in [`versions.txt`](versions.txt): `php:<tag>` for supported versions, `src:trixie` for the EOL versions built from source ([`build/src/`](build/src/), see [Security patches for EOL PHP](#security-patches-for-eol-php)).
-- A run on a branch other than `main` only builds and tests, it never pushes to Docker Hub.
+- **CI** ([`build.yml`](.github/workflows/build.yml)): nightly at 02:00 UTC, on push to `main`, or manually (*Actions → Build and publish → Run workflow*, optionally e.g. `8.4 8.5`). Builds natively on amd64 + arm64, tests with [`test.sh`](test.sh), publishes, scans, and updates the [tag table](#tags). Branches other than `main` only build and test.
+- **Locally**: `./build.sh 8.4` (docker or podman), `./build.sh all`, `PUSH=1 ./build.sh 8.4` for a multi-arch push. Test: `./test.sh openpanel/php-fpm:8.4`.
+- **Versions**: [`versions.txt`](versions.txt): `php:<tag>` for supported versions, `src:trixie` for EOL versions built from source ([`build/src/`](build/src/)).
 
 Issues and pull requests are welcome.
 
