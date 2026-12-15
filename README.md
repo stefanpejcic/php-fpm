@@ -35,21 +35,21 @@ The table is updated by every build:
 <!-- status:start -->
 | Tag | PHP | Debian | PHP support | Download amd64 / arm64 | Built (UTC) | Build time | Vulns C / H / M / L | Fixable C/H | Extensions |
 |---|---|---|---|---|---|---|---|---|---|
-| `openpanel/php-fpm:5.6` | 5.6.40 | 13 (trixie) | ⛔ EOL 2018-12 | 77 MB / 78 MB | 2026-12-14 16:50 | 4m22s / 4m38s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.0` | 7.0.33 | 13 (trixie) | ⛔ EOL 2019-01 | 76 MB / 76 MB | 2026-12-14 16:50 | 5m45s / 5m23s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.1` | 7.1.33 | 13 (trixie) | ⛔ EOL 2019-12 | 76 MB / 76 MB | 2026-12-14 16:50 | 6m06s / 5m46s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.2` | 7.2.34 | 13 (trixie) | ⛔ EOL 2020-11 | 77 MB / 77 MB | 2026-12-14 16:50 | 5m40s / 6m28s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.3` | 7.3.33 | 13 (trixie) | ⛔ EOL 2021-12 | 77 MB / 77 MB | 2026-12-14 16:50 | 7m00s / 6m10s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.4` | 7.4.33 | 13 (trixie) | ⛔ EOL 2022-11 | 75 MB / 75 MB | 2026-12-14 16:50 | 4m58s / 6m08s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.0` | 8.0.30 | 13 (trixie) | ⛔ EOL 2023-11 | 76 MB / 76 MB | 2026-12-14 16:50 | 5m16s / 6m22s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.1` | 8.1.34 | 13 (trixie) | ⛔ EOL 2025-12 | 86 MB / 85 MB | 2026-12-14 16:50 | 6m10s / 8m22s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.2` | 8.2.36 | 13 (trixie) | 🟡 security until 2026-12 | 86 MB / 85 MB | 2026-12-14 16:50 | 2m06s / 2m44s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.3` | 8.3.37 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 2026-12-14 16:50 | 2m42s / 3m13s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.4` | 8.4.28 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 2026-12-14 16:50 | 3m14s / 2m28s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.5` | 8.5.13 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 2026-12-14 16:50 | 2m24s / 3m56s | 1 / 20 / 77 / 84 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.6` | 8.6.0 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 90 MB | 2026-12-14 16:50 | 2m42s / 3m13s | 1 / 20 / 76 / 84 | ✅ none | ⚠️ missing apcu, igbinary, msgpack, redis, yaml |
+| `openpanel/php-fpm:5.6` | 5.6.40 | 13 (trixie) | ⛔ EOL 2018-12 | 77 MB / 78 MB | 2026-12-15 21:11 | 4m10s / 5m35s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.0` | 7.0.33 | 13 (trixie) | ⛔ EOL 2019-01 | 76 MB / 76 MB | 2026-12-15 21:12 | 4m25s / 4m14s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.1` | 7.1.33 | 13 (trixie) | ⛔ EOL 2019-12 | 76 MB / 76 MB | 2026-12-15 21:12 | 4m36s / 5m54s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.2` | 7.2.34 | 13 (trixie) | ⛔ EOL 2020-11 | 77 MB / 77 MB | 2026-12-15 21:11 | 6m49s / 6m24s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.3` | 7.3.33 | 13 (trixie) | ⛔ EOL 2021-12 | 77 MB / 77 MB | 2026-12-15 21:11 | 4m59s / 5m50s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.4` | 7.4.33 | 13 (trixie) | ⛔ EOL 2022-11 | 75 MB / 75 MB | 2026-12-15 21:12 | 4m45s / 4m15s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.0` | 8.0.30 | 13 (trixie) | ⛔ EOL 2023-11 | 76 MB / 76 MB | 2026-12-15 21:11 | 7m00s / 6m18s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.1` | 8.1.34 | 13 (trixie) | ⛔ EOL 2025-12 | 86 MB / 85 MB | 2026-12-15 21:11 | 8m14s / 5m44s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.2` | 8.2.36 | 13 (trixie) | 🟡 security until 2026-12 | 86 MB / 85 MB | 2026-12-15 21:11 | 1m57s / 2m51s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.3` | 8.3.37 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 2026-12-15 21:12 | 3m15s / 2m23s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.4` | 8.4.28 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 2026-12-15 21:11 | 3m07s / 3m09s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.5` | 8.5.13 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 2026-12-15 21:12 | 3m14s / 4m10s | 1 / 21 / 72 / 91 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.6` | 8.6.0 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 90 MB | 2026-12-15 21:11 | 2m40s / 4m12s | 1 / 21 / 71 / 91 | ✅ none | ⚠️ missing apcu, igbinary, msgpack, redis, yaml |
 
-_Updated automatically by the build workflow, last run 2026-12-14 16:52 UTC._
+_Updated automatically by the build workflow, last run 2026-12-15 21:13 UTC._
 <!-- status:end -->
 <details>
 <summary>What the columns mean</summary>
