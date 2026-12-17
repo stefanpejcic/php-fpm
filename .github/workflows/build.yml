@@ -98,6 +98,17 @@ jobs:
           if [ "${{ matrix.kind }}" = src ]; then
             printf '%s\n' --build-arg SRC_DEBIAN=${{ matrix.debian }} \
               --build-arg BASE_NAME=docker.io/library/debian:${{ matrix.debian }}-slim >> build.args
+          else
+            # amd64/php and arm64v8/php get a new PHP release hours before the multi-arch php:<tag> does. The digest is
+            # read from Docker Hub itself, mirror.gcr.io can still have the previous image under the same tag
+            repo=amd64/php; if [ "${{ matrix.arch }}" = arm64 ]; then repo=arm64v8/php; fi
+            digest=""
+            for i in 1 2 3; do
+              digest=$(docker buildx imagetools inspect "docker.io/$repo:${{ matrix.base }}" --format '{{json .Manifest}}' | jq -r '.digest // empty') && [ -n "$digest" ] && break
+              [ $i = 3 ] && { echo "could not read the digest of $repo:${{ matrix.base }}"; exit 1; }; sleep $((i * 20))
+            done
+            echo "base image: $repo:${{ matrix.base }}@$digest"
+            printf '%s\n' --build-arg "BASE_IMAGE=docker.io/$repo:${{ matrix.base }}@$digest" >> build.args
           fi
           docker buildx build --pull --load $(cat build.args) -t test:${{ matrix.version }} . 2>&1 | tee build.log
           FULL=1 ./test.sh test:${{ matrix.version }} 2>&1 | tee test.log

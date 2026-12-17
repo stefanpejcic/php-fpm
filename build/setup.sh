@@ -78,6 +78,20 @@ case " $PECL_PENDING " in *" $PHP_MM "*) PRERELEASE=1 ;; esac
 ipe() { for i in 1 2 3; do install-php-extensions "$@" && return 0; echo "!!! install-php-extensions $* failed (attempt $i)"; sleep $((i * 20)); done; return 1; }
 loaded sodium || REQUIRED="$REQUIRED sodium"
 
+# the official PHP 8.6+ images have no pear/pecl, install-php-extensions gets it from pear.php.net, which at times answers
+# 200 with an empty file (17 December 2026). Same installer from PEAR's own GitHub repo, by commit and sha256;
+# if this fails too, install-php-extensions still tries pear.php.net
+if ! command -v pecl >/dev/null 2>&1; then
+    phar=/tmp/install-pear-nozlib.phar
+    if curl -fsSL --retry 3 -o "$phar" https://raw.githubusercontent.com/pear/pearweb_phars/72aa5f771f56aaf826641b21159453f993e44450/install-pear-nozlib.phar \
+        && echo "a71349da29f1a6e3f0792695b167e582375a93c70c0e9d35e7c4675697c5f039 *$phar" | sha256sum -c -; then
+        prefix="$(php-config --prefix)"
+        php -n -dshort_open_tag=0 -dopen_basedir= -derror_reporting=1803 -dmemory_limit=-1 "$phar" -d "$prefix/lib/php" -b "$prefix/bin" \
+            || echo "!!! PEAR from GitHub could not be installed"
+    fi
+    rm -f "$phar"
+fi
+
 todo=""
 for e in $REQUIRED; do loaded "$e" || todo="$todo $e"; done
 opt=""

@@ -2,6 +2,8 @@
 # https://github.com/stefanpejcic/php-fpm
 
 ARG BASE_TAG=8.5-fpm-trixie
+# the workflow passes the per-architecture image by digest (amd64/php, arm64v8/php), see build.yml
+ARG BASE_IMAGE=php:${BASE_TAG}
 # official: start from php:${BASE_TAG}. src: build PHP from source on debian:${SRC_DEBIAN}-slim with security
 # backports (EOL versions the official images no longer rebuild, see build/src/)
 ARG BASE_KIND=official
@@ -11,7 +13,7 @@ ARG COMPOSER_VERSION=2
 FROM composer/composer:${COMPOSER_VERSION}-bin AS composer
 FROM mlocati/php-extension-installer:2 AS ipe
 
-FROM php:${BASE_TAG} AS base-official
+FROM ${BASE_IMAGE} AS base-official
 
 FROM debian:${SRC_DEBIAN}-slim AS base-src
 ARG PHP_VERSION
