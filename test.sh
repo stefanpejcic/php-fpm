@@ -5,7 +5,8 @@ set -euo pipefail
 IMG="${1:?usage: $0 <image>}"
 RT="${RT:-$(command -v docker || command -v podman)}"
 NAME="phpfpm-test-$$"
-trap '$RT rm -f "$NAME" "$NAME-sock" >/dev/null 2>&1 || true' EXIT
+SOCKDIR="$(mktemp -d)"; chmod 777 "$SOCKDIR"
+trap '$RT rm -f "$NAME" "$NAME-sock" "$NAME-a" "$NAME-b" >/dev/null 2>&1 || true; $RT run --rm -v "$SOCKDIR:/s" --entrypoint sh "$IMG" -c "rm -rf /s/*" >/dev/null 2>&1 || true; rm -rf "$SOCKDIR"' EXIT
 
 fail() { echo "FAIL: $*" >&2; $RT logs "$NAME" 2>&1 | tail -20 >&2; exit 1; }
 
@@ -42,6 +43,18 @@ for i in $(seq 1 50); do
 done
 $RT rm -f "$NAME-sock" >/dev/null 2>&1
 [ $ok = 1 ] && echo "ok   socket mode (PHPFPM_LISTEN=socket)" || fail "socket mode"
+# two containers on one socket dir: the second takes www.sock over, stopping the first leaves it there
+link() { find "$SOCKDIR" -name www.sock -printf '%l'; }
+moved() { for i in $(seq 1 100); do l="$(link)"; [ -n "$l" ] && [ "$l" != "$1" ] && return 0; sleep 0.1; done; return 1; }
+$RT run -d --name "$NAME-a" -e PHPFPM_LISTEN=socket -v "$SOCKDIR:/run/php" "$IMG" >/dev/null
+moved "" || fail "www.sock is not a link to the container's own socket"
+first="$(link)"
+$RT run -d --name "$NAME-b" -e PHPFPM_LISTEN=socket -v "$SOCKDIR:/run/php" "$IMG" >/dev/null
+moved "$first" || fail "the second container didn't take www.sock over"
+second="$(link)"
+$RT stop -t 10 "$NAME-a" >/dev/null
+[ "$(link)" = "$second" ] && [ -S "$(find "$SOCKDIR" -name "$second")" ] || fail "stopping the first container broke www.sock"
+echo "ok   socket handover between two containers"
 if [ "${FULL:-0}" = 1 ]; then
     if $RT exec "$NAME" phpaddmod soap > /tmp/phpaddmod.$$ 2>&1 && $RT exec "$NAME" php -m | grep -qx soap; then
         echo "ok   phpaddmod soap"

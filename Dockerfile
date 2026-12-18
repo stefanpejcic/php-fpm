@@ -48,6 +48,7 @@ ARG BUILD_DATE=unknown
 
 COPY --from=build / /
 
+# php.handover: every start has its own socket and moves www.sock to it, opencli docker-update replaces these without downtime
 LABEL org.opencontainers.image.title="openpanel/php-fpm:${PHP_VERSION}" \
       org.opencontainers.image.description="Slim Debian PHP-FPM ${PHP_VERSION} image for OpenPanel" \
       org.opencontainers.image.authors="Stefan Pejcic <stefan@pejcic.rs>" \
@@ -59,7 +60,8 @@ LABEL org.opencontainers.image.title="openpanel/php-fpm:${PHP_VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.base.name="${BASE_NAME}" \
-      maintainer="Stefan Pejcic <stefan@pejcic.rs>"
+      maintainer="Stefan Pejcic <stefan@pejcic.rs>" \
+      com.openpanel.php.handover="1"
 
 # same environment the official php images set (lost by FROM scratch)
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \

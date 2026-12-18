@@ -50,11 +50,25 @@ if [ "$1" = php-fpm ] || [ "$1" = /usr/local/sbin/php-fpm ]; then
         *)       listen="$PHPFPM_LISTEN" ;;
     esac
     case "$listen" in
-        /*) mkdir -p "$(dirname "$listen")"; rm -f "$listen"; listen_mode=0666 ;;  # webserver containers connect as their own user
+        /*) # every start gets its own socket, $listen is a symlink to the newest one that answers, so a second container can take over without a gap
+            mkdir -p "$(dirname "$listen")"; public="$listen"; listen_mode=0666  # webserver containers connect as their own user
+            listen="$public.$(cut -c1-8 /proc/sys/kernel/random/uuid)"
+            (
+                i=0
+                until awk -v s="$listen" '$4 == "00010000" && $8 == s {f=1} END {exit !f}' /proc/net/unix; do
+                    i=$((i + 1)); [ "$i" -gt 600 ] && exit 1; sleep 0.1
+                done
+                ln -s "${listen##*/}" "$listen.lnk" && mv -f "$listen.lnk" "$public"
+                for old in "$public".*; do [ "$old" = "$listen" ] || rm -f "$old"; done
+            ) >/dev/null 2>&1 &
+            ;;
     esac
 
     cat > /usr/local/etc/php-fpm.d/zz-runtime.conf <<EOF
 ; written by openpanel-entrypoint at container start (${ram_mb}MB, ${worker_mb}MB per worker)
+[global]
+; on stop running requests get this long to finish, 0 kills them right away
+process_control_timeout = ${PHPFPM_STOP_TIMEOUT:-60}
 [www]
 user = ${user}
 group = ${group}

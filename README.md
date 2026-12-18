@@ -130,6 +130,7 @@ Runtime installs are lost when the container is recreated. For a permanent set, 
 |---|---|---|
 | `APP_USER` / `APP_GROUP` | `root` | user the workers run as |
 | `PHPFPM_LISTEN` | `port` | `port` (:9000), `socket` (`/run/php/php-fpm-X.Y/www.sock`), or a custom port / socket path |
+| `PHPFPM_STOP_TIMEOUT` | `60` | seconds running requests get to finish when the container stops |
 | `PHPFPM_PM` | `dynamic` | `dynamic`, `static` or `ondemand` |
 | `PHPFPM_MAX_REQUESTS` | `500` | recycle a worker after N requests |
 | `PHPFPM_WORKER_MB` | `64` | average RAM per worker (pool formula) |
@@ -361,6 +362,8 @@ With rootless Podman/Docker, root in the container is already your unprivileged 
 <summary><b>How do I use a unix socket?</b></summary>
 
 `PHPFPM_LISTEN=socket` (→ `/run/php/php-fpm-X.Y/www.sock`) or `PHPFPM_LISTEN=/path/to.sock`, and share the directory with the webserver container.
+
+Every start listens on its own `www.sock.<id>` and `www.sock` is a link to it, set only once php-fpm accepts connections. A second container with the same directory takes over without a failed request, then the first can be stopped: it finishes running requests for up to `PHPFPM_STOP_TIMEOUT` seconds (use at least that for `docker stop -t`). Images with this have the label `com.openpanel.php.handover=1`.
 </details>
 
 <details>
