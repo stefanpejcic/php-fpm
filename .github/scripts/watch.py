@@ -30,6 +30,7 @@ PHP_BUILDER = "shivammathur/php-builder"
 SECURITY_DAYS = 14   # security releases older than this are not reported (first run, missed runs)
 EOL_WARN_DAYS = 30
 TODAY = dt.date.today()
+OPENED = {}   # title -> number of the issues this run opened (search doesn't find them yet)
 
 
 def log(*a):
@@ -127,6 +128,7 @@ def open_issue(title, body):
         log(f"  [dry run] would open issue: {title}\n{body}\n")
         return
     url = gh("issue", "create", "--title", title, "--body", body, "--label", LABEL)
+    OPENED[title] = int(url.rstrip("/").rsplit("/", 1)[-1])
     log(f"  opened {url}")
 
 
@@ -245,11 +247,14 @@ def check_php_builder(versions):
         a_s, b_s = series(old, m), series(new, m)
         fresh = sorted(ids(b_s) - ids(a_s))
         lines.append(f"| {m} | {len(a_s)} → {len(b_s)} | {', '.join(fresh) or '-'} |")
+    issues = {i["title"]: i["number"] for i in
+              gh_json("issue", "list", "--state", "open", "--label", LABEL, "--limit", "100", "--json", "number,title")}
+    issues.update(OPENED)
     closes = []
-    for i in gh_json("issue", "list", "--state", "open", "--label", LABEL, "--limit", "100", "--json", "number,title"):
-        m = re.match(r"PHP security releases? of (\d{4}-\d{2}-\d{2})", i["title"])
+    for title, number in sorted(issues.items(), key=lambda x: x[1]):
+        m = re.match(r"PHP security releases? of (\d{4}-\d{2}-\d{2})", title)
         if m and m.group(1) <= new_date:
-            closes.append(f"Closes #{i['number']}")
+            closes.append(f"Closes #{number}")
 
     def change():
         p = os.path.join(ROOT, "build/src/php-builder.ref")
