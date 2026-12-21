@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Slim, fast-starting **PHP-FPM images on Debian 13**, one tag per PHP version, **amd64 + arm64**, **rebuilt every night**.
-EOL versions (5.6 – 8.1) are compiled from source with **security backports**.
+EOL versions (5.6 – 8.2) are compiled from source with **security backports**.
 Used by [OpenPanel](https://openpanel.com); works with Docker, Compose, Podman (rootless too) and Kubernetes.
 
 ```bash
@@ -209,7 +209,7 @@ example.com {
 
 ## Security patches for EOL PHP
 
-PHP 5.6 – 8.1 get no more releases from php.net, and the official images for them sit on archived Debian releases. Our EOL tags are built differently (same idea as CloudLinux alt-php or Debian/Ubuntu ESM):
+PHP 5.6 – 8.2 get no more releases from php.net, and the official images for them sit on archived Debian releases or stop being rebuilt. Our EOL tags are built differently (same idea as CloudLinux alt-php or Debian/Ubuntu ESM):
 
 | Step | What |
 |---|---|
