@@ -35,21 +35,21 @@ The table is updated by every build:
 <!-- status:start -->
 | Tag | PHP | Debian | PHP support | Download amd64 / arm64 | Built (UTC) | Build time | Vulns C / H / M / L | Fixable C/H | Extensions |
 |---|---|---|---|---|---|---|---|---|---|
-| `openpanel/php-fpm:5.6` | 5.6.40 | 13 (trixie) | ⛔ EOL 2018-12 | 77 MB / 78 MB | 2026-12-21 10:14 | 4m32s / 5m59s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.0` | 7.0.33 | 13 (trixie) | ⛔ EOL 2019-01 | 76 MB / 76 MB | 2026-12-21 10:14 | 6m11s / 5m46s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.1` | 7.1.33 | 13 (trixie) | ⛔ EOL 2019-12 | 76 MB / 76 MB | 2026-12-21 10:14 | 7m10s / 6m23s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.2` | 7.2.34 | 13 (trixie) | ⛔ EOL 2020-11 | 77 MB / 77 MB | 2026-12-21 10:14 | 5m04s / 6m15s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.3` | 7.3.33 | 13 (trixie) | ⛔ EOL 2021-12 | 77 MB / 77 MB | 2026-12-21 10:14 | 4m51s / 5m58s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.4` | 7.4.33 | 13 (trixie) | ⛔ EOL 2022-11 | 75 MB / 75 MB | 2026-12-21 10:14 | 5m12s / 5m38s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.0` | 8.0.30 | 13 (trixie) | ⛔ EOL 2023-11 | 76 MB / 76 MB | 2026-12-21 10:14 | 5m11s / 6m02s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.1` | 8.1.34 | 13 (trixie) | ⛔ EOL 2025-12 | 86 MB / 85 MB | 2026-12-21 10:14 | 5m33s / 8m29s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.2` | 8.2.37 | 13 (trixie) | 🟡 security until 2026-12 | 87 MB / 86 MB | 2026-12-21 10:14 | 7m32s / 8m41s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.3` | 8.3.38 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 2026-12-21 10:14 | 3m01s / 3m43s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.4` | 8.4.29 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 2026-12-21 10:14 | 3m16s / 3m14s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.5` | 8.5.14 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 2026-12-21 10:14 | 3m12s / 3m54s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.6` | 8.6.1 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 90 MB | 2026-12-21 10:14 | 4m42s / 4m12s | 1 / 25 / 85 / 93 | ✅ none | ⚠️ missing igbinary, msgpack, redis, yaml |
+| `openpanel/php-fpm:5.6` | 5.6.40 | 13 (trixie) | ⛔ EOL 2018-12 | 77 MB / 78 MB | 2026-12-21 10:53 | 4m44s / 5m23s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.0` | 7.0.33 | 13 (trixie) | ⛔ EOL 2019-01 | 76 MB / 76 MB | 2026-12-21 10:53 | 4m57s / 5m46s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.1` | 7.1.33 | 13 (trixie) | ⛔ EOL 2019-12 | 76 MB / 76 MB | 2026-12-21 10:53 | 6m35s / 7m06s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.2` | 7.2.34 | 13 (trixie) | ⛔ EOL 2020-11 | 77 MB / 77 MB | 2026-12-21 10:54 | 5m01s / 6m23s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.3` | 7.3.33 | 13 (trixie) | ⛔ EOL 2021-12 | 77 MB / 77 MB | 2026-12-21 10:54 | 4m49s / 6m33s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.4` | 7.4.33 | 13 (trixie) | ⛔ EOL 2022-11 | 75 MB / 75 MB | 2026-12-21 10:54 | 4m43s / 6m22s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.0` | 8.0.30 | 13 (trixie) | ⛔ EOL 2023-11 | 76 MB / 76 MB | 2026-12-21 10:53 | 6m08s / 6m12s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.1` | 8.1.34 | 13 (trixie) | ⛔ EOL 2025-12 | 86 MB / 85 MB | 2026-12-21 10:53 | 5m27s / 5m31s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.2` | 8.2.37 | 13 (trixie) | 🟡 security until 2026-12 | 87 MB / 86 MB | 2026-12-21 10:53 | 5m38s / 8m46s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.3` | 8.3.38 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 2026-12-21 10:54 | 2m31s / 2m50s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.4` | 8.4.29 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 2026-12-21 10:54 | 3m16s / 3m14s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.5` | 8.5.14 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 2026-12-21 10:53 | 2m51s / 2m54s | 1 / 25 / 86 / 93 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.6` | 8.6.1 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 90 MB | 2026-12-21 10:54 | 3m50s / 4m05s | 1 / 25 / 85 / 93 | ✅ none | ⚠️ missing igbinary, msgpack, redis, yaml |
 
-_Updated automatically by the build workflow, last run 2026-12-21 10:16 UTC._
+_Updated automatically by the build workflow, last run 2026-12-21 10:55 UTC._
 <!-- status:end -->
 <details>
 <summary>What the columns mean</summary>
@@ -241,12 +241,16 @@ Security fixes in the EOL images that php.net never released for those versions.
 
 <!-- backports:start -->
 <details>
-<summary><b>81 advisories</b> backported to the EOL tags (click to expand)</summary>
+<summary><b>84 advisories</b> backported to the EOL tags (click to expand)</summary>
 
 | CVE | PHP advisory | Fixed in tags | Shipped since |
 |---|---|---|---|
-| [CVE-2026-151113](https://www.cve.org/CVERecord?id=CVE-2026-151113) | [GHSA-6mvj-rw88-vq2q](https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q) | 8.0, 8.1 | 2026-12-17 |
-| [CVE-2026-151083](https://www.cve.org/CVERecord?id=CVE-2026-151083) | [GHSA-588p-2r25-9crr](https://github.com/php/php-src/security/advisories/GHSA-588p-2r25-9crr) | 8.1 | 2026-12-17 |
+| [CVE-2026-151112](https://www.cve.org/CVERecord?id=CVE-2026-151112) | [GHSA-jh9v-8282-q3w8](https://github.com/php/php-src/security/advisories/GHSA-jh9v-8282-q3w8) | 7.4, 8.0 | 2026-12-21 |
+| [CVE-2026-150739](https://www.cve.org/CVERecord?id=CVE-2026-150739) | [GHSA-2cjx-4p9f-p5vq](https://github.com/php/php-src/security/advisories/GHSA-2cjx-4p9f-p5vq) | 8.1 | 2026-12-21 |
+| [CVE-2026-150630](https://www.cve.org/CVERecord?id=CVE-2026-150630) | [GHSA-q3c8-9r63-7m6r](https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r) | 5.6 – 8.1 | 2026-12-21 |
+| [CVE-2026-150387](https://www.cve.org/CVERecord?id=CVE-2026-150387) | [GHSA-q8fm-p8fx-h6r6](https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6) | 5.6 – 8.1 | 2026-12-21 |
+| [CVE-2026-151113](https://www.cve.org/CVERecord?id=CVE-2026-151113) | [GHSA-6mvj-rw88-vq2q](https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q) | 5.6 – 8.1 | 2026-12-17 |
+| [CVE-2026-151083](https://www.cve.org/CVERecord?id=CVE-2026-151083) | [GHSA-588p-2r25-9crr](https://github.com/php/php-src/security/advisories/GHSA-588p-2r25-9crr) | 5.6 – 8.1 | 2026-12-17 |
 | [CVE-2026-151070](https://www.cve.org/CVERecord?id=CVE-2026-151070) | [GHSA-2pc2-jj6q-5rph](https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph) | 5.6 – 8.1 | 2026-12-17 |
 | [CVE-2026-151056](https://www.cve.org/CVERecord?id=CVE-2026-151056) | [GHSA-2j6r-mvv5-p6pf](https://github.com/php/php-src/security/advisories/GHSA-2j6r-mvv5-p6pf) | 5.6 – 8.1 | 2026-12-17 |
 | [CVE-2026-151055](https://www.cve.org/CVERecord?id=CVE-2026-151055) | [GHSA-m3cq-rxj5-32q9](https://github.com/php/php-src/security/advisories/GHSA-m3cq-rxj5-32q9) | 5.6 – 8.1 | 2026-12-17 |
@@ -254,7 +258,6 @@ Security fixes in the EOL images that php.net never released for those versions.
 | [CVE-2026-150185](https://www.cve.org/CVERecord?id=CVE-2026-150185) | [GHSA-m3cg-vcm6-v2vc](https://github.com/php/php-src/security/advisories/GHSA-m3cg-vcm6-v2vc) | 5.6 – 8.1 | 2026-12-17 |
 | [CVE-2026-128988](https://www.cve.org/CVERecord?id=CVE-2026-128988) | [GHSA-8w5p-3fr7-83xp](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp) | 5.6 – 8.1 | 2026-12-17 |
 | [CVE-2024-8928](https://www.cve.org/CVERecord?id=CVE-2024-8928) | [GHSA-626f-5vcj-8h2p](https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p) | 5.6 – 8.1 | 2026-12-17 |
-| - | [GHSA-wxf2-5vpc-9r32](https://github.com/php/php-src/security/advisories/GHSA-wxf2-5vpc-9r32) | 5.6 – 8.1 | 2026-12-17 |
 | [CVE-2026-129538](https://www.cve.org/CVERecord?id=CVE-2026-129538) | [GHSA-5j3f-64r7-f564](https://github.com/php/php-src/security/advisories/GHSA-5j3f-64r7-f564) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-129506](https://www.cve.org/CVERecord?id=CVE-2026-129506) | [GHSA-4646-p932-gw34](https://github.com/php/php-src/security/advisories/GHSA-4646-p932-gw34) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-129496](https://www.cve.org/CVERecord?id=CVE-2026-129496) | [GHSA-gr4f-wgx5-jpfv](https://github.com/php/php-src/security/advisories/GHSA-gr4f-wgx5-jpfv) | 5.6 – 8.1 | 2026-12-11 |
@@ -282,7 +285,7 @@ Security fixes in the EOL images that php.net never released for those versions.
 | [CVE-2026-7262](https://www.cve.org/CVERecord?id=CVE-2026-7262) | [GHSA-hmxp-6pc4-f3vv](https://github.com/php/php-src/security/advisories/GHSA-hmxp-6pc4-f3vv) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-7261](https://www.cve.org/CVERecord?id=CVE-2026-7261) | [GHSA-m33r-qmcv-p97q](https://github.com/php/php-src/security/advisories/GHSA-m33r-qmcv-p97q) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-7259](https://www.cve.org/CVERecord?id=CVE-2026-7259) | [GHSA-wm6j-2649-pv75](https://github.com/php/php-src/security/advisories/GHSA-wm6j-2649-pv75) | 8.0, 8.1 | 2026-12-11 |
-| [CVE-2026-7258](https://www.cve.org/CVERecord?id=CVE-2026-7258) | [GHSA-m8rr-4c36-8gq4](https://github.com/php/php-src/security/advisories/GHSA-m8rr-4c36-8gq4) | 7.0 – 8.1 | 2026-12-11 |
+| [CVE-2026-7258](https://www.cve.org/CVERecord?id=CVE-2026-7258) | [GHSA-m8rr-4c36-8gq4](https://github.com/php/php-src/security/advisories/GHSA-m8rr-4c36-8gq4) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-6735](https://www.cve.org/CVERecord?id=CVE-2026-6735) | [GHSA-7qg2-v9fj-4mwv](https://github.com/php/php-src/security/advisories/GHSA-7qg2-v9fj-4mwv) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-6722](https://www.cve.org/CVERecord?id=CVE-2026-6722) | [GHSA-85c2-q967-79q5](https://github.com/php/php-src/security/advisories/GHSA-85c2-q967-79q5) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2026-6103](https://www.cve.org/CVERecord?id=CVE-2026-6103) | [GHSA-j3wh-g957-2m85](https://github.com/php/php-src/security/advisories/GHSA-j3wh-g957-2m85) | 5.6 – 8.1 | 2026-12-11 |
@@ -297,7 +300,7 @@ Security fixes in the EOL images that php.net never released for those versions.
 | [CVE-2025-1734](https://www.cve.org/CVERecord?id=CVE-2025-1734) | [GHSA-pcmh-g36c-qc44](https://github.com/php/php-src/security/advisories/GHSA-pcmh-g36c-qc44) | 7.0 – 8.0 | 2026-12-11 |
 | [CVE-2025-1220](https://www.cve.org/CVERecord?id=CVE-2025-1220) | [GHSA-3cr5-j632-f35r](https://github.com/php/php-src/security/advisories/GHSA-3cr5-j632-f35r) | 5.6 – 8.0 | 2026-12-11 |
 | [CVE-2025-1219](https://www.cve.org/CVERecord?id=CVE-2025-1219) | [GHSA-p3x9-6h7p-cgfc](https://github.com/php/php-src/security/advisories/GHSA-p3x9-6h7p-cgfc) | 7.4, 8.0 | 2026-12-11 |
-| [CVE-2025-1218](https://www.cve.org/CVERecord?id=CVE-2025-1218) | [GHSA-r6x9-5r99-36j7](https://github.com/php/php-src/security/advisories/GHSA-r6x9-5r99-36j7) | 7.3 – 8.1 | 2026-12-11 |
+| [CVE-2025-1218](https://www.cve.org/CVERecord?id=CVE-2025-1218) | [GHSA-r6x9-5r99-36j7](https://github.com/php/php-src/security/advisories/GHSA-r6x9-5r99-36j7) | 5.6 – 8.1 | 2026-12-11 |
 | [CVE-2025-1217](https://www.cve.org/CVERecord?id=CVE-2025-1217) | [GHSA-v8xr-gpvj-cx9g](https://github.com/php/php-src/security/advisories/GHSA-v8xr-gpvj-cx9g) | 7.0 – 8.0 | 2026-12-11 |
 | [CVE-2024-11236](https://www.cve.org/CVERecord?id=CVE-2024-11236) | [GHSA-5hqh-c84r-qjcv](https://github.com/php/php-src/security/advisories/GHSA-5hqh-c84r-qjcv) | 5.6 – 8.0 | 2026-12-11 |
 | [CVE-2024-11234](https://www.cve.org/CVERecord?id=CVE-2024-11234) | [GHSA-c5f2-jwm7-mmq2](https://github.com/php/php-src/security/advisories/GHSA-c5f2-jwm7-mmq2) | 5.6 – 8.0 | 2026-12-11 |
