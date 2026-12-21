@@ -10,13 +10,27 @@ trap '$RT rm -f "$NAME" "$NAME-sock" "$NAME-a" "$NAME-b" >/dev/null 2>&1 || true
 
 fail() { echo "FAIL: $*" >&2; $RT logs "$NAME" 2>&1 | tail -20 >&2; exit 1; }
 
+# Startup time: from `run` until port 9000 accepts a connection, probed from the host on the container's IP every
+# 5 ms. Without a reachable IP (rootless podman, Docker Desktop) only checks that it listens, without a time.
+ms() { echo $(( $(date +%s%N) / 1000000 )); }
+t0=$(ms)
 $RT run -d --name "$NAME" -m 512m "$IMG" >/dev/null
+ip="$($RT inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$NAME" 2>/dev/null | awk '{print $1}')"
+ready=""
+if [ -n "$ip" ] && timeout 10 bash -c 'until (exec 3<>"/dev/tcp/$0/9000") 2>/dev/null; do sleep 0.005; done' "$ip"; then
+    ready=$(( $(ms) - t0 ))
+fi
 for i in $(seq 1 50); do
     $RT exec "$NAME" sh -c "awk '\$4 == \"0A\"' /proc/net/tcp /proc/net/tcp6 2>/dev/null | grep -q ." 2>/dev/null && break
     sleep 0.1
 done
 $RT exec "$NAME" sh -c "awk '\$4 == \"0A\"' /proc/net/tcp /proc/net/tcp6 | grep -q ." || fail "php-fpm is not listening"
-echo "ok   listening after ~$((i * 100))ms"
+if [ -n "$ready" ]; then
+    echo "ok   accepting connections ${ready}ms after run"
+    [ -z "${STARTUP_FILE:-}" ] || echo "$ready" > "$STARTUP_FILE"
+else
+    echo "ok   listening (container IP not reachable from here, startup time not measured)"
+fi
 
 mods="$($RT exec "$NAME" php -m | tr '[:upper:]' '[:lower:]')"
 for e in bcmath calendar exif ftp gd gettext intl mysqli pcntl pdo_mysql pdo_pgsql pgsql tidy zip uuid sodium "zend opcache" igbinary msgpack apcu yaml redis; do

@@ -4,6 +4,7 @@
 Usage: report.py <artifacts-dir>
   <artifacts-dir>/scan-<v>/scan.json           written by the scan job
   <artifacts-dir>/digest-<v>-<arch>/<arch>.seconds   build duration from the build job
+  <artifacts-dir>/digest-<v>-<arch>/<arch>.startup_ms   test.sh: ms from `docker run` until port 9000 accepts
 Versions not built in this run keep their previous row.
 
 For the source builds (5.6-8.0) scan.json also lists the patches in the image. The ones named after a
@@ -162,6 +163,10 @@ def main(art):
             if os.path.exists(sec):
                 with open(sec) as f:
                     row.setdefault("build_seconds", {})[arch] = int(f.read().strip() or 0)
+            ms = os.path.join(art, f"digest-{v}-{arch}", f"{arch}.startup_ms")
+            if os.path.exists(ms):
+                with open(ms) as f:
+                    row.setdefault("startup_ms", {})[arch] = int(f.read().strip() or 0)
 
         tag = get_json(f"https://hub.docker.com/v2/repositories/{IMAGE}/tags/{v}")
         if tag:
@@ -205,20 +210,22 @@ def main(art):
         return total, fix
 
     lines = [
-        "| Tag | PHP | Debian | PHP support | Download amd64 / arm64 | Built (UTC) | Build time | Vulns C / H / M / L | Fixable C/H | Extensions |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Tag | PHP | Debian | PHP support | Download amd64 / arm64 | Ready in amd64 / arm64 | Built (UTC) | Build time | Vulns C / H / M / L | Fixable C/H | Extensions |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for v, r in status.items():
         size = r.get("size", {})
         pushed = (r.get("pushed") or "-")[:16].replace("T", " ")
         bs = r.get("build_seconds", {})
         btime = " / ".join(f"{bs[a] // 60}m{bs[a] % 60:02d}s" for a in ("amd64", "arm64") if a in bs) or "-"
+        su = r.get("startup_ms", {})
+        ready = " / ".join(f"{su[a] / 1000:.2f} s" if a in su else "-" for a in ("amd64", "arm64")) if su else "-"
         total, fix = vulns(r)
         missing = r.get("missing_extensions") or []
         ext = "✅ all" if not missing and "php" in r else ("⚠️ missing " + ", ".join(missing) if missing else "-")
         lines.append(
             f"| `{IMAGE}:{v}` | {r.get('php', '-')} | {r.get('debian', '-')} | {php_state(r)} | "
-            f"{mb(size.get('amd64'))} / {mb(size.get('arm64'))} | {pushed} | {btime} | {total} | {fix} | {ext} |"
+            f"{mb(size.get('amd64'))} / {mb(size.get('arm64'))} | {ready} | {pushed} | {btime} | {total} | {fix} | {ext} |"
         )
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     table = "\n".join(lines) + f"\n\n_Updated automatically by the build workflow, last run {stamp}._"

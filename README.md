@@ -16,7 +16,7 @@ docker run -d --name php -m 512m -v ./site:/var/www/html -p 9000:9000 openpanel/
 
 **Highlights**
 
-- ⚡ Ready in ~0.5 s: no init system, no cron, no `chown -R`
+- ⚡ Fast start, measured on every build (*Ready in* in the [table](#tags)): no init system, no cron, no `chown -R`
 - 📦 ~70–90 MB download, no compiler toolchain
 - 🧮 FPM pool auto-sized from the container memory limit
 - 🧩 20+ extensions, Composer, `phpaddmod imagick` for more
@@ -55,6 +55,7 @@ _Updated automatically by the build workflow, last run 2026-12-21 10:16 UTC._
 <summary>What the columns mean</summary>
 
 - **PHP support**: upstream php.net support. ⛔ EOL versions are built from source with [backports](#security-patches-for-eol-php).
+- **Ready in**: time from `docker run` until php-fpm accepts connections on port 9000, measured by [`test.sh`](test.sh) on the GitHub runner (includes Docker creating and starting the container).
 - **Vulns C / H / M / L**: [Trivy](https://trivy.dev) findings (critical / high / medium / low) in the image's Debian packages (amd64). PHP itself is built from source, so PHP CVEs are not counted here.
 - **Fixable C/H**: critical/high findings with a Debian fix available; normally the next nightly build picks them up.
 - **Extensions**: whether every default extension loaded in the test.

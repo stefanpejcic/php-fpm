@@ -111,8 +111,9 @@ jobs:
             printf '%s\n' --build-arg "BASE_IMAGE=docker.io/$repo:${{ matrix.base }}@$digest" >> build.args
           fi
           docker buildx build --pull --load $(cat build.args) -t test:${{ matrix.version }} . 2>&1 | tee build.log
-          FULL=1 ./test.sh test:${{ matrix.version }} 2>&1 | tee test.log
-          mkdir -p digests && echo $(( $(date +%s) - start )) > digests/${{ matrix.arch }}.seconds
+          mkdir -p digests
+          STARTUP_FILE=digests/${{ matrix.arch }}.startup_ms FULL=1 ./test.sh test:${{ matrix.version }} 2>&1 | tee test.log
+          echo $(( $(date +%s) - start )) > digests/${{ matrix.arch }}.seconds
 
       # only main publishes; a run on another branch builds and tests
       - name: Push by digest (same build, from cache)
