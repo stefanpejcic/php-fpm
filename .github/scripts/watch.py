@@ -258,7 +258,8 @@ def check_php_builder(versions):
 
     def change():
         p = os.path.join(ROOT, "build/src/php-builder.ref")
-        open(p, "w").write(open(p).read().replace(old, new))
+        text = open(p).read()   # read before opening for writing, which empties the file
+        open(p, "w").write(text.replace(old, new))
 
     body = (f"[php-builder](https://github.com/{PHP_BUILDER}) main ({new[:7]}, {new_date}) changed the patch series "
             f"of {', '.join(changed)}: https://github.com/{PHP_BUILDER}/compare/{old}...{new}\n\n" + "\n".join(lines)
