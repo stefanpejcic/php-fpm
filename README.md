@@ -382,6 +382,7 @@ Yes, every tag is a multi-arch manifest, built and tested natively on both archi
 
 - **CI** ([`build.yml`](.github/workflows/build.yml)): nightly at 02:00 UTC, on push to `main`, or manually (*Actions → Build and publish → Run workflow*, optionally e.g. `8.4 8.5`). Builds natively on amd64 + arm64, tests with [`test.sh`](test.sh), publishes, scans, and updates the [tag table](#tags). Branches other than `main` only build and test.
 - **Locally**: `./build.sh 8.4` (docker or podman), `./build.sh all`, `PUSH=1 ./build.sh 8.4` for a multi-arch push. Test: `./test.sh openpanel/php-fpm:8.4`.
+- **Upstream watch** ([`watch.yml`](.github/workflows/watch.yml)): daily at 01:00 UTC, opens a PR when a source-built version gets a php.net release or new [php-builder](https://github.com/shivammathur/php-builder) backports (built and tested on its branch), and an issue for php.net security releases, new PHP versions and versions reaching EOL within 30 days.
 - **Versions**: [`versions.txt`](versions.txt): `php:<tag>` for supported versions, `src:trixie` for EOL versions built from source ([`build/src/`](build/src/)).
 
 Issues and pull requests are welcome.

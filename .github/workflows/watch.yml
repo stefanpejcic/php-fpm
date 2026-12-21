@@ -1,0 +1,39 @@
+name: Watch PHP releases
+
+# Daily, before the nightly build: opens PRs/issues for upstream changes that need a change in this repo
+# (new releases of source-built versions, php-builder backports, security releases, new PHP versions, EOL).
+# See .github/scripts/watch.py.
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what would be opened"
+        type: boolean
+        default: false
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+permissions:
+  contents: write        # push the auto/* branches
+  pull-requests: write
+  issues: write
+  actions: write         # start build.yml on those branches
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check php.net and php-builder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          git fetch -q origin main
+          python3 .github/scripts/watch.py
