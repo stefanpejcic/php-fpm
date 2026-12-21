@@ -275,20 +275,24 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
-      - name: Update README status table
+      - name: Update README status table and commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 build/report.py artifacts
-          git diff --stat
-      - name: Commit
-        run: |
-          git diff --quiet -- README.md status.json && { echo "no changes"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md status.json
-          git commit -m "Update image status table [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          # rendered on the latest main on every try: another run may have committed the table meanwhile, and
+          # status.json keeps its rows, so rebasing onto that commit would only conflict
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 build/report.py artifacts
+            git diff --stat
+            git diff --quiet -- README.md status.json && { echo "no changes"; exit 0; }
+            git add README.md status.json
+            git commit -q -m "Update image status table [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
           exit 1
 
       - name: Sync README to Docker Hub
