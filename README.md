@@ -16,7 +16,7 @@ docker run -d --name php -m 512m -v ./site:/var/www/html -p 9000:9000 openpanel/
 
 **Highlights**
 
-- ⚡ Fast start, measured on every build (*Ready in* in the [table](#tags)): no init system, no cron, no `chown -R`
+- ⚡ Ready in ~0.2 s, measured on every build (*Ready in* in the [table](#tags)): no init system, no cron, no `chown -R`
 - 📦 ~70–90 MB download, no compiler toolchain
 - 🧮 FPM pool auto-sized from the container memory limit
 - 🧩 20+ extensions, Composer, `phpaddmod imagick` for more
