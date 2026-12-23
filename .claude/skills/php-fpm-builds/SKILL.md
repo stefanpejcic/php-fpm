@@ -13,7 +13,7 @@ Check these when working on the builds. Delete the item here together with the w
       Remove when https://github.com/mlocati/docker-php-extension-installer/issues/1414 is fixed and released.
       Until then the pin also holds back newer redis releases, so bump it by hand.
 - [ ] **igbinary, msgpack, yaml on PHP 8.6**: the PECL releases don't build on 8.6, the fixes are only in git.
-      Branch `php86-pecl-git` builds them from pinned commits. Check whether it was merged (`8.6:` lines in `pkg()`).
+      The `8.6:` lines in `pkg()` (`build/setup.sh`, on main since 2026-12-23) build them from pinned commits.
       Remove each line once PECL has a newer release that builds:
   - igbinary > 3.2.17RC1, https://github.com/igbinary/igbinary/issues/428
   - msgpack > 3.0.1, https://github.com/msgpack/msgpack-php/issues/195
