@@ -47,9 +47,9 @@ The table is updated by every build:
 | `openpanel/php-fpm:8.3` | 8.3.38 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 0.36 s / 0.46 s | 2026-12-23 09:20 | 3m18s / 3m19s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
 | `openpanel/php-fpm:8.4` | 8.4.29 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 0.21 s / 0.17 s | 2026-12-23 09:20 | 2m59s / 3m10s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
 | `openpanel/php-fpm:8.5` | 8.5.14 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 0.22 s / 0.20 s | 2026-12-23 09:20 | 3m24s / 3m30s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.6` | 8.6.1 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 90 MB | 0.27 s / 0.13 s | 2026-12-23 09:20 | 2m47s / 3m07s | 1 / 28 / 83 / 94 | ✅ none | ⚠️ missing igbinary, msgpack, yaml |
+| `openpanel/php-fpm:8.6` | 8.6.1 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 91 MB | 0.26 s / 0.20 s | 2026-12-23 12:22 | 2m52s / 4m10s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
 
-_Updated automatically by the build workflow, last run 2026-12-23 09:21 UTC._
+_Updated automatically by the build workflow, last run 2026-12-23 12:23 UTC._
 <!-- status:end -->
 <details>
 <summary>What the columns mean</summary>

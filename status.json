@@ -3715,8 +3715,8 @@
   },
   "8.6": {
     "build_seconds": {
-      "amd64": 167,
-      "arm64": 187
+      "amd64": 172,
+      "arm64": 250
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3726,29 +3726,25 @@
       "LOW": 0,
       "MEDIUM": 0
     },
-    "missing_extensions": [
-      "igbinary",
-      "msgpack",
-      "yaml"
-    ],
+    "missing_extensions": [],
     "php": "8.6.1",
     "php_eol": "2030-12-31",
     "php_support": "2028-12-31",
-    "pushed": "2026-12-23T09:20:11.23238Z",
-    "scanned": "2026-12-23T09:20:47Z",
+    "pushed": "2026-12-23T12:22:26.909386Z",
+    "scanned": "2026-12-23T12:23:03Z",
     "size": {
-      "amd64": 96421308,
-      "arm64": 94841588
+      "amd64": 96613116,
+      "arm64": 95026474
     },
     "startup_ms": {
-      "amd64": 270,
-      "arm64": 126
+      "amd64": 259,
+      "arm64": 199
     },
     "vulns": {
       "CRITICAL": 1,
       "HIGH": 28,
       "LOW": 94,
-      "MEDIUM": 83
+      "MEDIUM": 84
     }
   }
 }
