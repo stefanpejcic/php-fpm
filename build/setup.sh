@@ -80,7 +80,16 @@ ipe() { for i in 1 2 3; do install-php-extensions "$@" && return 0; echo "!!! in
 # still says 6.3.0 at times while pecl installs 6.4.0: phpser gets enabled and configure fails. With an explicit version it is
 # always answered. Remove once https://github.com/mlocati/docker-php-extension-installer/issues/1414 is fixed.
 # PHP < 7.4: the installer picks an older redis itself
-pkg() { if [ "$1" = redis ] && [ "$PHP_ID" -ge 70400 ]; then echo redis-6.4.0; else echo "$1"; fi; }
+pkg() {
+    # fixed for PHP 8.6 upstream, but not released on PECL yet: build that commit. Remove each once its release is out
+    # (igbinary > 3.2.17RC1, msgpack > 3.0.1, yaml > 2.3.0)
+    case "$PHP_MM:$1" in
+        8.6:igbinary) echo igbinary/igbinary@938c05d3eb953663b20f4bcc7ca5b4cafb249b52; return ;;
+        8.6:msgpack)  echo msgpack/msgpack-php@4a6890850a9065f9a211951df4fc39c5a4c498ab; return ;;
+        8.6:yaml)     echo php/pecl-file_formats-yaml@a77fb491dd4614290db8e56e87bd3b03b3e8fd01; return ;;
+    esac
+    if [ "$1" = redis ] && [ "$PHP_ID" -ge 70400 ]; then echo redis-6.4.0; else echo "$1"; fi
+}
 loaded sodium || REQUIRED="$REQUIRED sodium"
 
 # the official PHP 8.6+ images have no pear/pecl, install-php-extensions gets it from pear.php.net, which at times answers
