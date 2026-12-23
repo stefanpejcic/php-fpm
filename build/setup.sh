@@ -70,7 +70,7 @@ REQUIRED="bcmath calendar exif ftp gd gettext intl mysqli opcache pcntl pdo_mysq
 OPTIONAL="igbinary msgpack apcu yaml redis"
 # PHP minors that are GA but some PECL extensions haven't released support yet: built like a pre-release (missing ones skipped),
 # remove a version from here once all of OPTIONAL build for it, so a missing extension fails the build again
-PECL_PENDING="8.6"
+PECL_PENDING=""
 PRERELEASE=0; case "$(php -r 'echo PHP_VERSION;')" in *RC*|*alpha*|*beta*|*dev*) PRERELEASE=1 ;; esac
 case " $PECL_PENDING " in *" $PHP_MM "*) PRERELEASE=1 ;; esac
 

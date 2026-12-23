@@ -18,8 +18,6 @@ Check these when working on the builds. Delete the item here together with the w
   - igbinary > 3.2.17RC1, https://github.com/igbinary/igbinary/issues/428
   - msgpack > 3.0.1, https://github.com/msgpack/msgpack-php/issues/195
   - yaml > 2.3.0, https://github.com/php/pecl-file_formats-yaml/issues/111
-- [ ] **`PECL_PENDING="8.6"`** in `build/setup.sh`: empty it once all of `OPTIONAL` build on 8.6 on both architectures,
-      so a missing extension fails the build again.
 
 Current PECL versions:
 
@@ -27,7 +25,8 @@ Current PECL versions:
 
 ## Things to know
 
-- **A green 8.6 build can lack extensions.** Versions in `PECL_PENDING` skip a PECL extension that fails, and `test.sh`
+- **A green build of a pre-release PHP or a version in `PECL_PENDING` can lack extensions.** (`PECL_PENDING` is empty since
+  2026-12-23.) They skip a PECL extension that fails, and `test.sh`
   only prints `WARN ext <name> missing`. On 2026-12-23 8.6 arm64 was published without redis while amd64 had it.
   Look in the log, not at the job's color.
 - **The same extension can fail on one architecture only.** PECL's `stable.txt` can answer differently between requests,
