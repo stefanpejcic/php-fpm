@@ -76,6 +76,11 @@ case " $PECL_PENDING " in *" $PHP_MM "*) PRERELEASE=1 ;; esac
 
 # pecl.php.net and the apt mirrors time out now and then, retry each install
 ipe() { for i in 1 2 3; do install-php-extensions "$@" && return 0; echo "!!! install-php-extensions $* failed (attempt $i)"; sleep $((i * 20)); done; return 1; }
+# redis 6.4.0 added a phpser prompt, install-php-extensions 2.13.4 answers it only if PECL's stable.txt says 6.4.0, but that
+# still says 6.3.0 at times while pecl installs 6.4.0: phpser gets enabled and configure fails. With an explicit version it is
+# always answered. Remove once https://github.com/mlocati/docker-php-extension-installer/issues/1414 is fixed.
+# PHP < 7.4: the installer picks an older redis itself
+pkg() { if [ "$1" = redis ] && [ "$PHP_ID" -ge 70400 ]; then echo redis-6.4.0; else echo "$1"; fi; }
 loaded sodium || REQUIRED="$REQUIRED sodium"
 
 # the official PHP 8.6+ images have no pear/pecl, install-php-extensions gets it from pear.php.net, which at times answers
@@ -95,7 +100,8 @@ fi
 todo=""
 for e in $REQUIRED; do loaded "$e" || todo="$todo $e"; done
 opt=""
-for e in $OPTIONAL; do loaded "$e" || opt="$opt $e"; done
+optpkg=""
+for e in $OPTIONAL; do loaded "$e" || { opt="$opt $e"; optpkg="$optpkg $(pkg "$e")"; }; done
 
 # one install-php-extensions run is much faster (build deps installed/removed once)
 # shellcheck disable=SC2086
@@ -103,14 +109,14 @@ if [ "$PRERELEASE" = 1 ]; then
     # pre-release or PECL_PENDING PHP: PECL extensions that don't support it yet fail, one try each and skip them
     [ -n "$todo" ] && ipe $todo
     for e in $opt; do
-        install-php-extensions "$e" || echo "!!! WARNING: $e doesn't build on PHP ${PHP_MM} yet, skipping"
+        install-php-extensions "$(pkg "$e")" || echo "!!! WARNING: $e doesn't build on PHP ${PHP_MM} yet, skipping"
     done
-elif ! install-php-extensions $todo $opt; then
+elif ! install-php-extensions $todo $optpkg; then
     echo "!!! combined install failed, retrying one by one"
     [ -n "$todo" ] && ipe $todo
     for e in $opt; do
         loaded "$e" && continue
-        ipe "$e" || { echo "!!! $e could not be installed for PHP ${PHP_MM}" >&2; exit 1; }
+        ipe "$(pkg "$e")" || { echo "!!! $e could not be installed for PHP ${PHP_MM}" >&2; exit 1; }
     done
 fi
 
