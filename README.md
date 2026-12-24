@@ -35,21 +35,21 @@ The table is updated by every build:
 <!-- status:start -->
 | Tag | PHP | Debian | PHP support | Download amd64 / arm64 | Ready in amd64 / arm64 | Built (UTC) | Build time | Vulns C / H / M / L | Fixable C/H | Extensions |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `openpanel/php-fpm:5.6` | 5.6.40 | 13 (trixie) | ⛔ EOL 2018-12 | 77 MB / 78 MB | 0.16 s / 0.18 s | 2026-12-23 09:20 | 5m01s / 5m44s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.0` | 7.0.33 | 13 (trixie) | ⛔ EOL 2019-01 | 76 MB / 76 MB | 0.22 s / 0.15 s | 2026-12-23 09:20 | 6m52s / 5m37s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.1` | 7.1.33 | 13 (trixie) | ⛔ EOL 2019-12 | 76 MB / 76 MB | 0.20 s / 0.16 s | 2026-12-23 09:20 | 5m56s / 6m07s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.2` | 7.2.34 | 13 (trixie) | ⛔ EOL 2020-11 | 77 MB / 77 MB | 0.17 s / 0.11 s | 2026-12-23 09:20 | 6m36s / 4m23s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.3` | 7.3.33 | 13 (trixie) | ⛔ EOL 2021-12 | 77 MB / 77 MB | 0.21 s / 0.12 s | 2026-12-23 09:20 | 7m36s / 4m40s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:7.4` | 7.4.33 | 13 (trixie) | ⛔ EOL 2022-11 | 75 MB / 75 MB | 0.22 s / 0.15 s | 2026-12-23 09:20 | 7m59s / 5m45s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.0` | 8.0.30 | 13 (trixie) | ⛔ EOL 2023-11 | 76 MB / 76 MB | 0.23 s / 0.17 s | 2026-12-23 09:20 | 5m36s / 6m25s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.1` | 8.1.34 | 13 (trixie) | ⛔ EOL 2025-12 | 86 MB / 85 MB | 0.53 s / 0.18 s | 2026-12-23 09:20 | 7m08s / 8m20s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.2` | 8.2.37 | 13 (trixie) | 🟡 security until 2026-12 | 87 MB / 86 MB | 0.23 s / 0.20 s | 2026-12-23 09:20 | 5m24s / 9m01s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.3` | 8.3.38 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 0.36 s / 0.46 s | 2026-12-23 09:20 | 3m18s / 3m19s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.4` | 8.4.29 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 0.21 s / 0.17 s | 2026-12-23 09:20 | 2m59s / 3m10s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.5` | 8.5.14 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 0.22 s / 0.20 s | 2026-12-23 09:20 | 3m24s / 3m30s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
-| `openpanel/php-fpm:8.6` | 8.6.1 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 91 MB | 0.26 s / 0.20 s | 2026-12-23 12:22 | 2m52s / 4m10s | 1 / 28 / 84 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:5.6` | 5.6.40 | 13 (trixie) | ⛔ EOL 2018-12 | 77 MB / 78 MB | 0.22 s / 0.36 s | 2026-12-24 08:17 | 6m21s / 5m21s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.0` | 7.0.33 | 13 (trixie) | ⛔ EOL 2019-01 | 76 MB / 76 MB | 0.18 s / 0.36 s | 2026-12-24 08:16 | 6m37s / 5m18s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.1` | 7.1.33 | 13 (trixie) | ⛔ EOL 2019-12 | 76 MB / 76 MB | 0.18 s / 0.17 s | 2026-12-24 08:17 | 5m51s / 6m21s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.2` | 7.2.34 | 13 (trixie) | ⛔ EOL 2020-11 | 77 MB / 77 MB | 0.22 s / 0.11 s | 2026-12-24 08:16 | 4m50s / 4m44s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.3` | 7.3.33 | 13 (trixie) | ⛔ EOL 2021-12 | 77 MB / 77 MB | 0.18 s / 0.17 s | 2026-12-24 08:17 | 6m10s / 6m04s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:7.4` | 7.4.33 | 13 (trixie) | ⛔ EOL 2022-11 | 75 MB / 75 MB | 0.39 s / 0.16 s | 2026-12-24 08:16 | 7m28s / 7m15s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.0` | 8.0.30 | 13 (trixie) | ⛔ EOL 2023-11 | 76 MB / 76 MB | 0.23 s / 0.37 s | 2026-12-24 08:16 | 5m20s / 6m15s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.1` | 8.1.34 | 13 (trixie) | ⛔ EOL 2025-12 | 86 MB / 85 MB | 0.19 s / 0.29 s | 2026-12-24 08:16 | 6m40s / 6m15s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.2` | 8.2.37 | 13 (trixie) | 🟡 security until 2026-12 | 87 MB / 86 MB | 0.17 s / 0.12 s | 2026-12-24 08:17 | 5m59s / 6m18s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.3` | 8.3.38 | 13 (trixie) | 🟡 security until 2027-12 | 87 MB / 86 MB | 0.15 s / 0.14 s | 2026-12-24 08:17 | 2m36s / 2m43s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.4` | 8.4.29 | 13 (trixie) | 🟢 active until 2026-12 | 90 MB / 89 MB | 0.24 s / 0.18 s | 2026-12-24 08:17 | 3m13s / 3m49s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.5` | 8.5.14 | 13 (trixie) | 🟢 active until 2027-12 | 92 MB / 91 MB | 0.21 s / 0.49 s | 2026-12-24 08:16 | 3m14s / 3m06s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
+| `openpanel/php-fpm:8.6` | 8.6.1 | 13 (trixie) | 🟢 active until 2028-12 | 92 MB / 91 MB | 0.18 s / 0.17 s | 2026-12-24 08:16 | 2m57s / 3m38s | 1 / 28 / 85 / 94 | ✅ none | ✅ all |
 
-_Updated automatically by the build workflow, last run 2026-12-23 12:23 UTC._
+_Updated automatically by the build workflow, last run 2026-12-24 08:18 UTC._
 <!-- status:end -->
 <details>
 <summary>What the columns mean</summary>
