@@ -395,8 +395,8 @@
       }
     ],
     "build_seconds": {
-      "amd64": 374,
-      "arm64": 275
+      "amd64": 297,
+      "arm64": 243
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -410,21 +410,21 @@
     "php": "5.6.40",
     "php_eol": "2018-12-31",
     "php_support": "2017-01-19",
-    "pushed": "2026-12-30T09:05:06.634893Z",
-    "scanned": "2026-12-30T09:05:50Z",
+    "pushed": "2026-12-31T09:02:28.059549Z",
+    "scanned": "2026-12-31T09:03:18Z",
     "size": {
-      "amd64": 80834498,
-      "arm64": 81541886
+      "amd64": 80835152,
+      "arm64": 81541144
     },
     "startup_ms": {
-      "amd64": 327,
-      "arm64": 110
+      "amd64": 147,
+      "arm64": 119
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "7.0": {
@@ -846,8 +846,8 @@
       }
     ],
     "build_seconds": {
-      "amd64": 361,
-      "arm64": 355
+      "amd64": 373,
+      "arm64": 343
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -861,21 +861,21 @@
     "php": "7.0.33",
     "php_eol": "2019-01-10",
     "php_support": "2018-01-04",
-    "pushed": "2026-12-30T09:05:06.852766Z",
-    "scanned": "2026-12-30T09:05:54Z",
+    "pushed": "2026-12-31T09:02:31.80257Z",
+    "scanned": "2026-12-31T09:03:14Z",
     "size": {
-      "amd64": 79268527,
-      "arm64": 79744388
+      "amd64": 79273714,
+      "arm64": 79750204
     },
     "startup_ms": {
-      "amd64": 190,
-      "arm64": 192
+      "amd64": 195,
+      "arm64": 168
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "7.1": {
@@ -1297,7 +1297,7 @@
       }
     ],
     "build_seconds": {
-      "amd64": 367,
+      "amd64": 380,
       "arm64": 363
     },
     "debian": "13 (trixie)",
@@ -1312,21 +1312,21 @@
     "php": "7.1.33",
     "php_eol": "2019-12-01",
     "php_support": "2018-12-01",
-    "pushed": "2026-12-30T09:05:06.062115Z",
-    "scanned": "2026-12-30T09:05:56Z",
+    "pushed": "2026-12-31T09:02:38.927008Z",
+    "scanned": "2026-12-31T09:03:16Z",
     "size": {
-      "amd64": 79681038,
-      "arm64": 80079156
+      "amd64": 79684947,
+      "arm64": 80084419
     },
     "startup_ms": {
-      "amd64": 316,
-      "arm64": 168
+      "amd64": 443,
+      "arm64": 167
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "7.2": {
@@ -1760,8 +1760,8 @@
       }
     ],
     "build_seconds": {
-      "amd64": 435,
-      "arm64": 397
+      "amd64": 294,
+      "arm64": 364
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -1775,21 +1775,21 @@
     "php": "7.2.34",
     "php_eol": "2020-11-30",
     "php_support": "2019-11-30",
-    "pushed": "2026-12-30T09:05:07.028893Z",
-    "scanned": "2026-12-30T09:05:49Z",
+    "pushed": "2026-12-31T09:02:25.631542Z",
+    "scanned": "2026-12-31T09:03:16Z",
     "size": {
-      "amd64": 80382242,
-      "arm64": 80717041
+      "amd64": 80561924,
+      "arm64": 80722008
     },
     "startup_ms": {
-      "amd64": 403,
-      "arm64": 166
+      "amd64": 228,
+      "arm64": 162
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "7.3": {
@@ -2229,8 +2229,8 @@
       }
     ],
     "build_seconds": {
-      "amd64": 456,
-      "arm64": 366
+      "amd64": 475,
+      "arm64": 362
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -2244,21 +2244,21 @@
     "php": "7.3.33",
     "php_eol": "2021-12-06",
     "php_support": "2020-12-06",
-    "pushed": "2026-12-30T09:05:09.509681Z",
-    "scanned": "2026-12-30T09:05:54Z",
+    "pushed": "2026-12-31T09:02:28.079091Z",
+    "scanned": "2026-12-31T09:03:15Z",
     "size": {
-      "amd64": 80565759,
-      "arm64": 80913462
+      "amd64": 80577619,
+      "arm64": 80914521
     },
     "startup_ms": {
-      "amd64": 226,
-      "arm64": 158
+      "amd64": 417,
+      "arm64": 164
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "7.4": {
@@ -2729,7 +2729,7 @@
     ],
     "build_seconds": {
       "amd64": 442,
-      "arm64": 346
+      "arm64": 421
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -2743,21 +2743,21 @@
     "php": "7.4.33",
     "php_eol": "2022-11-28",
     "php_support": "2021-11-28",
-    "pushed": "2026-12-30T09:05:07.115105Z",
-    "scanned": "2026-12-30T09:05:44Z",
+    "pushed": "2026-12-31T09:02:35.355021Z",
+    "scanned": "2026-12-31T09:03:14Z",
     "size": {
-      "amd64": 78826766,
-      "arm64": 79091992
+      "amd64": 78832335,
+      "arm64": 79094150
     },
     "startup_ms": {
-      "amd64": 217,
-      "arm64": 150
+      "amd64": 481,
+      "arm64": 171
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.0": {
@@ -3221,8 +3221,8 @@
       }
     ],
     "build_seconds": {
-      "amd64": 443,
-      "arm64": 353
+      "amd64": 322,
+      "arm64": 372
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3236,21 +3236,21 @@
     "php": "8.0.30",
     "php_eol": "2023-11-26",
     "php_support": "2022-11-26",
-    "pushed": "2026-12-30T09:05:14.042109Z",
-    "scanned": "2026-12-30T09:05:55Z",
+    "pushed": "2026-12-31T09:02:32.70589Z",
+    "scanned": "2026-12-31T09:03:12Z",
     "size": {
-      "amd64": 79887164,
-      "arm64": 79844612
+      "amd64": 79890477,
+      "arm64": 79854454
     },
     "startup_ms": {
-      "amd64": 180,
-      "arm64": 159
+      "amd64": 143,
+      "arm64": 157
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.1": {
@@ -3544,8 +3544,8 @@
       }
     ],
     "build_seconds": {
-      "amd64": 363,
-      "arm64": 500
+      "amd64": 357,
+      "arm64": 344
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3559,28 +3559,28 @@
     "php": "8.1.34",
     "php_eol": "2025-12-31",
     "php_support": "2023-11-25",
-    "pushed": "2026-12-30T09:05:14.414571Z",
-    "scanned": "2026-12-30T09:05:45Z",
+    "pushed": "2026-12-31T09:02:25.575879Z",
+    "scanned": "2026-12-31T09:03:16Z",
     "size": {
-      "amd64": 90619895,
-      "arm64": 89494443
+      "amd64": 90628227,
+      "arm64": 89500644
     },
     "startup_ms": {
-      "amd64": 168,
-      "arm64": 177
+      "amd64": 156,
+      "arm64": 381
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.2": {
     "backports": [],
     "build_seconds": {
-      "amd64": 507,
-      "arm64": 495
+      "amd64": 425,
+      "arm64": 341
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3594,27 +3594,27 @@
     "php": "8.2.37",
     "php_eol": "2026-12-31",
     "php_support": "2024-12-31",
-    "pushed": "2026-12-30T09:05:03.947425Z",
-    "scanned": "2026-12-30T09:05:52Z",
+    "pushed": "2026-12-31T09:02:27.054159Z",
+    "scanned": "2026-12-31T09:03:09Z",
     "size": {
-      "amd64": 91481763,
-      "arm64": 90318569
+      "amd64": 91488569,
+      "arm64": 90318945
     },
     "startup_ms": {
-      "amd64": 220,
-      "arm64": 174
+      "amd64": 202,
+      "arm64": 116
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.3": {
     "build_seconds": {
       "amd64": 204,
-      "arm64": 186
+      "arm64": 198
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3629,26 +3629,26 @@
     "php_eol": "2027-12-31",
     "php_support": "2025-12-31",
     "pushed": "2026-12-30T09:05:08.603577Z",
-    "scanned": "2026-12-30T09:05:56Z",
+    "scanned": "2026-12-31T09:03:18Z",
     "size": {
       "amd64": 91293968,
       "arm64": 90279779
     },
     "startup_ms": {
       "amd64": 439,
-      "arm64": 352
+      "arm64": 184
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.4": {
     "build_seconds": {
-      "amd64": 184,
-      "arm64": 200
+      "amd64": 139,
+      "arm64": 178
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3662,27 +3662,27 @@
     "php": "8.4.29",
     "php_eol": "2028-12-31",
     "php_support": "2026-12-31",
-    "pushed": "2026-12-30T09:05:04.330826Z",
-    "scanned": "2026-12-30T09:05:50Z",
+    "pushed": "2026-12-31T09:02:33.623933Z",
+    "scanned": "2026-12-31T09:03:13Z",
     "size": {
-      "amd64": 94587897,
-      "arm64": 93191951
+      "amd64": 94588622,
+      "arm64": 93201571
     },
     "startup_ms": {
-      "amd64": 192,
-      "arm64": 188
+      "amd64": 257,
+      "arm64": 158
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.5": {
     "build_seconds": {
-      "amd64": 182,
-      "arm64": 169
+      "amd64": 149,
+      "arm64": 208
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3696,27 +3696,27 @@
     "php": "8.5.14",
     "php_eol": "2029-12-31",
     "php_support": "2027-12-31",
-    "pushed": "2026-12-30T09:05:16.837658Z",
-    "scanned": "2026-12-30T09:05:54Z",
+    "pushed": "2026-12-31T09:02:26.059347Z",
+    "scanned": "2026-12-31T09:03:18Z",
     "size": {
-      "amd64": 96751687,
-      "arm64": 95270569
+      "amd64": 96754337,
+      "arm64": 95280805
     },
     "startup_ms": {
-      "amd64": 164,
-      "arm64": 116
+      "amd64": 265,
+      "arm64": 268
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   },
   "8.6": {
     "build_seconds": {
-      "amd64": 221,
-      "arm64": 214
+      "amd64": 149,
+      "arm64": 217
     },
     "debian": "13 (trixie)",
     "debian_eol": false,
@@ -3730,21 +3730,21 @@
     "php": "8.6.1",
     "php_eol": "2030-12-31",
     "php_support": "2028-12-31",
-    "pushed": "2026-12-30T09:05:04.482324Z",
-    "scanned": "2026-12-30T09:05:52Z",
+    "pushed": "2026-12-31T09:02:26.473049Z",
+    "scanned": "2026-12-31T09:03:07Z",
     "size": {
-      "amd64": 96613187,
-      "arm64": 95027139
+      "amd64": 96613219,
+      "arm64": 95027155
     },
     "startup_ms": {
-      "amd64": 209,
-      "arm64": 175
+      "amd64": 246,
+      "arm64": 185
     },
     "vulns": {
       "CRITICAL": 1,
-      "HIGH": 28,
+      "HIGH": 29,
       "LOW": 95,
-      "MEDIUM": 101
+      "MEDIUM": 113
     }
   }
 }
