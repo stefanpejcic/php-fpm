@@ -7,7 +7,7 @@ Usage: report.py <artifacts-dir>
   <artifacts-dir>/digest-<v>-<arch>/<arch>.startup_ms   test.sh: ms from `docker run` until port 9000 accepts
 Versions not built in this run keep their previous row.
 
-For the source builds (5.6-8.0) scan.json also lists the patches in the image. The ones named after a
+For the source builds (5.6-8.2) scan.json also lists the patches in the image. The ones named after a
 PHP security advisory (GHSA-... or CVE-...) are kept in the row as "backports": the advisory, its CVE
 (looked up once on github.com/php/php-src), the patch and the day it first shipped. The vulnerability
 feed on openpanel.com reads them to mark those CVEs as patched in our build.

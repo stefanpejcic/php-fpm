@@ -239,6 +239,8 @@ The same data is kept in [`status.json`](status.json) (`backports`), and the [Op
 
 Security fixes in the EOL images that php.net never released for those versions. *Shipped since* is the first nightly build that contained the fix. Updated by every build.
 
+8.2 starts from 8.2.37 (17 December 2026), which already has every fix php.net published up to that day, so 8.2 is listed here only for newer advisories.
+
 <!-- backports:start -->
 <details>
 <summary><b>84 advisories</b> backported to the EOL tags (click to expand)</summary>
@@ -341,7 +343,7 @@ Security fixes in the EOL images that php.net never released for those versions.
 <details>
 <summary><b>How do I run PHP 5.6 or 7.x in Docker today?</b></summary>
 
-Use `openpanel/php-fpm:5.6`, `:7.0` … `:7.4`, `:8.0` or `:8.1`. They're built from source on Debian 13 with [security backports](#security-patches-for-eol-php) and rebuilt nightly.
+Use `openpanel/php-fpm:5.6`, `:7.0` … `:7.4`, `:8.0`, `:8.1` or `:8.2`. They're built from source on Debian 13 with [security backports](#security-patches-for-eol-php) and rebuilt nightly.
 </details>
 
 <details>
